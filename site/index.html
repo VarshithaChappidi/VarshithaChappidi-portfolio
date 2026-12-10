@@ -1,599 +1,232 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#080F17">
-  <meta name="description" content="Varshitha Chappidi is an Applied AI Engineer building grounded LLM applications, retrieval systems, agent workflows, and measurable AI products.">
-  <meta property="og:title" content="Varshitha Chappidi — Applied AI Engineer">
-  <meta property="og:description" content="Applied AI engineering across LLM systems, retrieval, agent orchestration, evaluation, and production reliability.">
-  <title>Varshitha Chappidi | Applied AI Engineer</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root{--bg:#fbf9ff;--paper:#fff;--ink:#28243f;--muted:#77738b;--line:#e9e4f2;--purple:#8874df;--purple-2:#eee9ff;--coral:#f4a18a;--coral-2:#fff0eb;--mint:#dff3e5;--yellow:#f8efc9;--serif:"DM Serif Display",Georgia,serif;--sans:"DM Sans",Arial,sans-serif;--display:Manrope,Arial,sans-serif;--mono:"DM Mono",monospace;--ease:cubic-bezier(.2,.75,.2,1);--max:1180px}
-    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 8% 7%,rgba(205,194,255,.35),transparent 28%),radial-gradient(ellipse at 94% 25%,rgba(255,198,177,.25),transparent 26%),radial-gradient(rgba(135,116,223,.075) .7px,transparent .7px);background-size:auto,auto,18px 18px}
-    a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--coral);outline-offset:4px}::selection{background:#dcd3ff;color:var(--ink)}.wrap{width:min(var(--max),calc(100% - 56px));margin-inline:auto}.mono{font:10px/1.5 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#928ba8}.muted{color:#aaa4bc}
-    .progress{position:fixed;top:0;left:0;width:0;height:3px;z-index:100;background:linear-gradient(90deg,var(--purple),var(--coral),#a6d9b8)}
-    .header{position:sticky;top:10px;z-index:50;padding-top:10px}.nav{height:68px;display:flex;align-items:center;gap:24px;padding:0 18px;border:1px solid rgba(228,221,241,.9);border-radius:999px;background:rgba(255,255,255,.86);backdrop-filter:blur(18px);box-shadow:0 12px 34px rgba(62,48,104,.07)}
-    .brand{display:flex;align-items:center;gap:10px;white-space:nowrap;font:800 13px var(--display);letter-spacing:-.035em}.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(140deg,#8170d9,#b8a6f1);color:white;box-shadow:0 5px 14px rgba(136,116,223,.28);position:relative}.brand-mark:after{content:"↗";position:absolute;right:-5px;top:-6px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;background:var(--coral);color:var(--ink);font-size:9px}
-    .nav-note{margin-left:auto;color:#918ba4}.nav-links{display:flex;align-items:center;gap:4px}.nav-links a{padding:9px 12px;border-radius:999px;color:#716d85;font-size:13px;transition:.22s}.nav-links a:hover{color:var(--purple);background:#f2efff}.nav-links .nav-cta{background:var(--ink);color:white;padding:10px 17px}.nav-links .nav-cta:hover{background:var(--purple);color:white}
-    .menu{display:none;margin-left:auto;background:none;border:0;padding:8px}.menu span{display:block;width:22px;height:2px;background:var(--ink);margin:5px;border-radius:4px}
-    .hero{padding-top:56px;padding-bottom:70px;min-height:calc(100svh - 88px);display:grid;grid-template-columns:1.04fr .96fr;gap:54px;align-items:center}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:1px solid #e8e1f5;background:rgba(255,255,255,.72);border-radius:999px;color:#79718f}
-    .pulse{width:7px;height:7px;border-radius:50%;background:#78bf91;box-shadow:0 0 0 5px rgba(120,191,145,.15);animation:pulse 2s infinite}
-    h1{font:800 clamp(52px,6.1vw,84px)/.99 var(--display);letter-spacing:-.085em;margin:23px 0 20px;max-width:710px}
-    h1 em{font:400 1.02em/1 var(--serif);letter-spacing:-.045em;color:var(--purple);background:linear-gradient(100deg,#806bdd,#b28de6 58%,#ec9a7f);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-    .hero-copy{font-size:18px;line-height:1.8;color:#706c82;max-width:590px;margin:0}
-    .hero-actions{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin-top:30px}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 19px;border-radius:999px;font-weight:700;font-size:14px;transition:transform .22s,background .22s,box-shadow .22s}
-    .btn-primary{background:var(--ink);color:white;box-shadow:0 8px 20px rgba(40,36,63,.14)}.btn-primary:hover{background:var(--purple);transform:translateY(-3px);box-shadow:0 14px 28px rgba(136,116,223,.25)}
-    .btn-link{color:var(--ink);border-bottom:1px solid #d8d2e5;border-radius:0;padding:8px 0}.btn-link:hover{color:var(--purple);border-color:var(--purple)}
-    .hero-proof{display:flex;gap:9px;flex-wrap:wrap;margin-top:34px}.proof{padding:10px 13px;border-radius:15px;border:1px solid var(--line);background:rgba(255,255,255,.82);box-shadow:0 6px 18px rgba(62,48,104,.04)}.proof strong{display:block;font:800 19px/1.15 var(--display);letter-spacing:-.05em;color:var(--purple)}.proof span{display:block;font:9px var(--mono);letter-spacing:.08em;color:#8c879f;text-transform:uppercase;margin-top:4px}
-    .artboard{position:relative;min-height:520px;border:1px solid #e5def2;border-radius:34px;overflow:hidden;background:linear-gradient(145deg,rgba(255,255,255,.94),rgba(244,240,255,.95));box-shadow:0 24px 70px rgba(75,57,128,.1);isolation:isolate}
-    .artboard:before,.artboard:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);z-index:-1}.artboard:before{width:280px;height:280px;top:-70px;right:-66px;background:rgba(255,188,164,.42)}.artboard:after{width:270px;height:270px;bottom:-80px;left:-70px;background:rgba(190,177,255,.43)}
-    .art-top{display:flex;justify-content:space-between;align-items:center;padding:18px 21px;border-bottom:1px solid rgba(226,218,242,.9)}
-    .art-stage{position:absolute;inset:68px 0 0;display:grid;place-items:center}
-    .orbit{position:absolute;width:340px;height:340px;border:1px dashed rgba(135,116,223,.38);border-radius:50%;animation:spin 36s linear infinite}.orbit.two{width:235px;height:235px;animation-direction:reverse;animation-duration:28s;border-color:rgba(243,161,138,.6)}
-    .orbit:before,.orbit:after{content:"";position:absolute;width:10px;height:10px;border-radius:50%;background:var(--purple);box-shadow:0 0 0 7px rgba(136,116,223,.12)}.orbit:before{top:45px;left:43px}.orbit:after{bottom:51px;right:35px;background:var(--coral);box-shadow:0 0 0 7px rgba(244,161,138,.16)}
-    .core{width:150px;height:150px;border-radius:40px;display:grid;place-items:center;text-align:center;background:linear-gradient(145deg,#fff,#f0ecff);border:1px solid #ded5f5;box-shadow:0 18px 45px rgba(92,73,147,.16);transform:rotate(-7deg);animation:float 5s ease-in-out infinite}
-    .core-mark{font:800 40px var(--display);letter-spacing:-.08em;color:var(--purple)}.core-caption{font:9px var(--mono);letter-spacing:.12em;color:#9389ac;text-transform:uppercase}
-    .float-card{position:absolute;background:rgba(255,255,255,.88);border:1px solid rgba(224,217,240,.95);border-radius:17px;padding:13px 15px;box-shadow:0 12px 26px rgba(73,55,120,.1);backdrop-filter:blur(10px);animation:float 5.8s ease-in-out infinite}
-    .float-card b{display:block;font:800 20px var(--display);letter-spacing:-.05em;color:var(--ink)}.float-card span{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8a849e}
-    .card-a{top:18%;left:5%;animation-delay:-1.2s}.card-b{top:23%;right:5%;animation-delay:-3s}.card-c{bottom:14%;left:15%;animation-delay:-2.1s}
-    .art-foot{position:absolute;bottom:17px;right:20px;font:9px var(--mono);letter-spacing:.12em;color:#9b94ae;text-transform:uppercase}
-    .ticker{overflow:hidden;background:var(--ink);color:#fff;border-block:1px solid rgba(255,255,255,.15);transform:rotate(-1deg) scale(1.01);padding:12px 0}
-    .ticker-track{display:flex;gap:34px;width:max-content;animation:marquee 32s linear infinite}.ticker span{font:10px var(--mono);letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}.ticker i{font-style:normal;color:#d5caff}
-    .section{padding:112px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:36px;margin-bottom:46px}
-    .kicker{font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#9588bb;margin:0 0 12px}
-    h2{font:800 clamp(37px,5vw,62px)/1.03 var(--display);letter-spacing:-.075em;margin:0;color:var(--ink)}
-    h2 em{font:400 1.05em var(--serif);color:var(--purple);letter-spacing:-.04em}
-    .section-intro{max-width:360px;color:#79748d;line-height:1.8;margin:0 0 4px}
-    .about-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:70px;align-items:center}
-    .about-lede{font:400 clamp(25px,2.6vw,34px)/1.38 var(--serif);letter-spacing:-.025em;color:#393450;margin:0 0 20px}.about-text{color:#77728a;line-height:1.9;margin:0 0 16px}
-    .note-card{min-height:310px;padding:29px 31px;border:1px solid #cfe8d7;border-radius:28px;background:linear-gradient(145deg,#e8f8ed,#d9f1e3);position:relative;overflow:hidden;transform:rotate(1.4deg);box-shadow:0 18px 38px rgba(73,119,92,.09);transition:transform .35s,box-shadow .35s}
-    .note-card:hover{transform:rotate(0) translateY(-6px);box-shadow:0 24px 48px rgba(73,119,92,.14)}
-    .note-card:after{content:"✳";position:absolute;right:18px;bottom:-55px;font-size:210px;line-height:1;color:rgba(84,145,108,.09)}
-    .note-card p{font:400 clamp(31px,3.5vw,45px)/1.25 var(--serif);color:#345341;margin:55px 0 42px;position:relative;z-index:1}.note-card p em{color:#75a687}
-    .note-foot{display:flex;justify-content:space-between;gap:12px;position:relative;z-index:1}
-    .skills-section{background:linear-gradient(180deg,rgba(242,238,255,.8),rgba(250,248,255,.45));border-block:1px solid #eee8f6}
-    .skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .skill-card{padding:23px;border:1px solid #e5def2;border-radius:22px;background:rgba(255,255,255,.8);box-shadow:0 8px 24px rgba(67,52,113,.04);transition:transform .3s,box-shadow .3s}
-    .skill-card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(67,52,113,.09)}
-    .skill-card .icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:var(--purple-2);font-size:20px;margin-bottom:17px}
-    .skill-card:nth-child(2) .icon{background:var(--coral-2)}.skill-card:nth-child(3) .icon{background:var(--mint)}
-    .skill-card h3{font:800 16px var(--display);margin:0 0 10px;letter-spacing:-.03em}.skill-card p{font-size:13px;color:#7b768e;line-height:1.8;margin:0}
-    .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}.chip{font:10px var(--mono);letter-spacing:.02em;padding:7px 10px;border-radius:999px;background:#f5f2fb;border:1px solid #e9e3f3;color:#77708e}
-    .projects-head{align-items:end}.filters{display:flex;gap:7px;flex-wrap:wrap}.filter{border:1px solid var(--line);border-radius:999px;padding:9px 13px;background:rgba(255,255,255,.8);font-size:12px;color:#79748d;cursor:pointer;transition:.2s}.filter:hover{border-color:#c8bbef;color:var(--purple)}.filter.active{background:var(--ink);border-color:var(--ink);color:white}
-    .projects-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.project{border:1px solid #e8e2f0;border-radius:26px;background:rgba(255,255,255,.9);overflow:hidden;box-shadow:0 12px 34px rgba(67,52,113,.055);transition:transform .35s var(--ease),box-shadow .35s,border-color .35s;display:flex;flex-direction:column;min-height:390px}
-    .project:hover{transform:translateY(-6px);box-shadow:0 22px 50px rgba(67,52,113,.12);border-color:#d5cbed}
-    .project-art{min-height:150px;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
-    .art-purple{background:linear-gradient(135deg,#ece7ff,#f8f3ff)}.art-peach{background:linear-gradient(135deg,#fff0e9,#fff9f4)}.art-mint{background:linear-gradient(135deg,#e2f5e8,#f5fcf6)}.art-blue{background:linear-gradient(135deg,#e8f0ff,#f7faff)}.art-yellow{background:linear-gradient(135deg,#faf3d8,#fffaf0)}
-    .art-word{font:800 clamp(34px,5vw,56px)/1 var(--display);letter-spacing:-.09em;color:rgba(63,53,99,.16);position:absolute;right:18px;bottom:10px}
-    .mini-window{width:min(78%,330px);height:96px;background:rgba(255,255,255,.82);border:1px solid rgba(212,203,232,.9);border-radius:15px;box-shadow:0 14px 28px rgba(67,52,113,.09);padding:12px;position:relative;transform:rotate(-2deg);transition:transform .4s}
-    .project:hover .mini-window{transform:rotate(0) translateY(-3px)}
-    .mini-bar{display:flex;gap:4px;margin-bottom:9px}.mini-bar i{width:5px;height:5px;border-radius:50%;background:#d9d2e7}.mini-line{height:6px;border-radius:6px;background:#ebe7f4;margin:6px 0;width:84%}.mini-line.short{width:51%}.mini-line.purple{background:#b7a8ef;width:67%}.mini-line.peach{background:#f3b39f;width:75%}.mini-line.green{background:#b8dec3;width:59%}
-    .mini-nodes{display:flex;align-items:center;justify-content:center;gap:8px}.mini-nodes span{font:8px var(--mono);padding:7px;border-radius:8px;background:#f0ecff;color:#7363b0}.mini-nodes b{color:#b2a9c5}
-    .project-content{padding:23px 24px 21px;display:flex;flex:1;flex-direction:column}.project-meta{display:flex;justify-content:space-between;gap:12px;align-items:center;margin-bottom:12px}.project-meta .mono{font-size:9px}
-    .project h3{font:400 25px/1.2 var(--serif);letter-spacing:-.025em;margin:0 0 10px;color:#34304b}.project p{margin:0;color:#78738a;font-size:13px;line-height:1.8}
-    .project .chips{margin-top:14px}.project .project-actions{margin-top:auto;padding-top:19px;display:flex;gap:16px;flex-wrap:wrap}.project-actions a{font-size:12px;font-weight:700;color:var(--purple);border-bottom:1px solid #d6cdf1;padding-bottom:3px}.project-actions a:hover{color:var(--ink);border-color:var(--ink)}
-    .project[hidden]{display:none}
-    .experience-section{background:linear-gradient(180deg,rgba(255,241,235,.4),rgba(251,249,255,.1));border-block:1px solid #f0e7e7}
-    .timeline{border-top:1px solid #e5deee}.job{display:grid;grid-template-columns:170px 1fr;gap:35px;padding:30px 0;border-bottom:1px solid #e5deee}
-    .job-date{color:#938ba5}.job h3{font:800 20px var(--display);letter-spacing:-.04em;margin:0}.job-company{color:var(--purple);font-weight:700;margin:3px 0 12px}.job ul{margin:0;padding-left:18px;color:#77738b;font-size:14px;line-height:1.8}.job li{padding:2px 0}
-    .bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.info-card{border:1px solid var(--line);border-radius:25px;padding:28px;background:rgba(255,255,255,.85);box-shadow:0 12px 30px rgba(67,52,113,.045)}.info-card h3{font:400 28px var(--serif);margin:0 0 18px}.info-card p{color:#77738b;font-size:14px;line-height:1.8}.info-card a{color:var(--purple);font-weight:700}
-    .contact{padding:28px 0 70px}.contact-card{border:1px solid #f0dcd6;border-radius:32px;padding:clamp(34px,6vw,72px);background:radial-gradient(circle at 90% 10%,rgba(255,255,255,.65),transparent 27%),linear-gradient(125deg,#ffede6,#f2edff 75%);position:relative;overflow:hidden}
-    .contact-card:after{content:"✳";position:absolute;right:5%;top:-88px;font:300px var(--serif);color:rgba(136,116,223,.09)}
-    .contact-card h2{max-width:760px;font:400 clamp(42px,6vw,72px)/1.04 var(--serif);letter-spacing:-.045em;position:relative;z-index:1}.contact-card h2 em{color:var(--purple)}.contact-card p{color:#726c83;max-width:570px;position:relative;z-index:1}.contact-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:24px;position:relative;z-index:1}
-    footer{padding:0 0 24px;color:#9992a8}.footer-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:21px 0;border-top:1px solid var(--line)}.footer-links{display:flex;gap:18px;flex-wrap:wrap}.footer-links a{font-size:12px;color:#77728a}.footer-links a:hover{color:var(--purple)}.copyright{font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}
-    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--delay,0ms)}.reveal.visible{opacity:1;transform:translateY(0)}
-    @keyframes pulse{50%{box-shadow:0 0 0 8px rgba(120,191,145,0)}}@keyframes spin{to{transform:rotate(360deg)}}@keyframes float{0%,100%{translate:0 0}50%{translate:0 -9px}}@keyframes marquee{to{transform:translateX(-50%)}}
-    @media(max-width:980px){.hero{grid-template-columns:1fr 1fr;gap:28px}.artboard{min-height:450px}.nav-note{display:none}.nav-links a{padding:8px}.skill-grid{grid-template-columns:repeat(2,1fr)}}
-    @media(max-width:760px){.wrap{width:calc(100% - 34px)}.header{top:5px;padding-top:5px}.nav{height:62px;border-radius:21px;padding:0 13px}.brand{font-size:12px}.brand-mark{width:33px;height:33px}.menu{display:block}.nav-links{display:none;position:absolute;top:70px;left:0;right:0;padding:12px;background:rgba(255,255,255,.97);border:1px solid var(--line);border-radius:22px;box-shadow:0 15px 34px rgba(62,48,104,.1);flex-direction:column;align-items:stretch}.nav-links.open{display:flex}.nav-links a{padding:12px 14px}.nav-links .nav-cta{text-align:center}.hero{padding-top:42px;padding-bottom:48px;min-height:unset;grid-template-columns:1fr;gap:32px}.hero-copy{font-size:16px}.hero h1{font-size:clamp(48px,12vw,76px)}.artboard{min-height:410px}.section{padding:76px 0}.section-head{display:block;margin-bottom:32px}.section-intro{margin-top:16px}.about-grid{grid-template-columns:1fr;gap:30px}.note-card{min-height:260px;transform:none}.skill-grid{grid-template-columns:1fr}.projects-grid{grid-template-columns:1fr}.project{min-height:unset}.job{grid-template-columns:1fr;gap:8px;padding:24px 0}.bottom-grid{grid-template-columns:1fr}.footer-top{display:block}.footer-links{margin-top:12px}.contact-card{border-radius:24px}.contact{padding-bottom:50px}}
-    @media(max-width:420px){.hero-actions .btn-primary{width:100%;justify-content:center}.artboard{min-height:360px}.orbit{width:280px;height:280px}.orbit.two{width:195px;height:195px}.core{width:125px;height:125px;border-radius:32px}.card-a{top:16%;left:3%}.card-b{right:3%;top:19%}.card-c{left:8%;bottom:11%}.float-card{padding:10px 12px}.float-card b{font-size:17px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
-  
-    /* ---------------------------------------------------------------
-       APPLIED INTELLIGENCE — unified portfolio design system
-       Graphite / mineral white / signal-lime / electric blue
-    --------------------------------------------------------------- */
-    :root{
-      color-scheme:dark;
-      --bg:#080f17;--paper:#101c27;--ink:#edf3f4;--muted:#9aaab4;--line:#263844;
-      --purple:#a89bff;--purple-2:#22233d;--coral:#d7f76a;--coral-2:#26331e;
-      --mint:#173a37;--blue:#74c9ef;--yellow:#d7f76a;
-      --display:"Space Grotesk",Arial,sans-serif;--sans:"Inter",Arial,sans-serif;--mono:"DM Mono",monospace;
-      --max:1220px;--ease:cubic-bezier(.22,.75,.22,1);
-    }
-    html{background:var(--bg);scroll-padding-top:110px;scrollbar-color:#53636a #080f17}
-    body{background:var(--bg)!important;color:var(--ink)!important;font-family:var(--sans);letter-spacing:-.012em}
-    body:before{
-      z-index:-1;opacity:1;
-      background:
-        radial-gradient(ellipse at 76% 9%,rgba(116,201,239,.09),transparent 34%),
-        radial-gradient(ellipse at 12% 25%,rgba(215,247,106,.065),transparent 27%),
-        linear-gradient(rgba(162,187,193,.035) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(162,187,193,.035) 1px,transparent 1px);
-      background-size:auto,auto,56px 56px,56px 56px;
-      mask-image:linear-gradient(to bottom,black 0%,rgba(0,0,0,.72) 62%,transparent 100%);
-    }
-    ::selection{background:var(--coral);color:#10170b}
-    a:focus-visible,button:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
-    .wrap{width:min(var(--max),calc(100% - 64px))}
-    .mono{font-family:var(--mono);font-size:9px;letter-spacing:.13em;color:#82949f}
-    .progress{height:2px;background:linear-gradient(90deg,var(--coral),var(--blue),var(--purple))}
-    .header{top:0;padding-top:16px}
-    .nav{
-      height:66px;padding:0 20px;border-radius:13px;gap:24px;
-      background:rgba(8,18,27,.82)!important;border:1px solid rgba(126,157,171,.2)!important;
-      box-shadow:0 16px 46px rgba(0,0,0,.24)!important;backdrop-filter:blur(22px);
-    }
-    .brand{font:700 13px var(--display);letter-spacing:-.035em;color:#f1f5f5}
-    .brand-mark{
-      border-radius:8px!important;background:var(--coral)!important;color:#10170b!important;
-      box-shadow:none!important;font:700 13px var(--display)
-    }
-    .brand-mark:after{content:"";width:6px;height:6px;right:-3px;top:-3px;background:var(--blue)!important;border:1px solid #08131b}
-    .nav-note{color:#8297a5!important;font-size:8px}
-    .nav-links{gap:7px}
-    .nav-links a{font-size:12px;color:#aebdc5!important;border-radius:7px;padding:9px 11px}
-    .nav-links a:hover{background:rgba(215,247,106,.08)!important;color:var(--coral)!important}
-    .nav-links .nav-cta{background:var(--coral)!important;color:#10170b!important;padding:10px 15px;font-weight:800}
-    .nav-links .nav-cta:hover{background:#e6ff9b!important;color:#10170b!important}
-    .menu span{background:#edf3f4}
-    .hero{
-      padding-top:82px;padding-bottom:62px;min-height:calc(100svh - 82px);
-      grid-template-columns:minmax(0,.96fr) minmax(440px,1.04fr);gap:clamp(35px,5vw,76px);
-    }
-    .hero-copy-column{min-width:0}
-    .eyebrow{
-      gap:10px;padding:9px 12px;border:1px solid #34454c!important;border-radius:5px;
-      background:rgba(16,28,39,.9)!important;color:#c0cbd0!important;font-size:8px;
-    }
-    .eyebrow i{width:3px;height:3px;border-radius:50%;background:#667983}
-    .pulse{width:6px;height:6px;background:var(--coral)!important;box-shadow:0 0 0 4px rgba(215,247,106,.12)!important;animation:pulse 2.4s infinite}
-    .hero-overline{margin:36px 0 11px;color:#7f939d!important}
-    h1{
-      max-width:700px;margin:0 0 22px;font:600 clamp(55px,6.4vw,86px)/.99 var(--display);
-      letter-spacing:-.085em;color:#f2f5f3;
-    }
-    h1 em{
-      font-style:normal;font-weight:600;letter-spacing:-.085em;color:var(--coral)!important;
-      background:none!important;-webkit-text-fill-color:var(--coral)!important;
-    }
-    .hero-copy{max-width:590px;font:400 clamp(15px,1.3vw,17px)/1.85 var(--sans);color:#a8b7bf!important;letter-spacing:-.02em}
-    .hero-actions{gap:22px;margin-top:29px}
-    .btn{font:700 12px var(--display);letter-spacing:-.01em;border-radius:6px;padding:14px 17px}
-    .btn-primary{
-      background:var(--coral)!important;color:#10170b!important;border:1px solid var(--coral)!important;
-      box-shadow:0 9px 28px rgba(215,247,106,.12)!important
-    }
-    .btn-primary:hover{background:#e6ff9b!important;border-color:#e6ff9b!important;color:#10170b!important;transform:translateY(-2px)}
-    .btn-link{color:#d5e0e4!important;border-color:#41535e!important;border-radius:0;padding:8px 0}
-    .btn-link:hover{color:var(--coral)!important;border-color:var(--coral)!important}
-    .hero-proof{gap:9px;margin-top:34px}
-    .proof{
-      min-width:116px;padding:12px 13px;border:1px solid #283a45!important;border-radius:7px;
-      background:rgba(16,29,40,.82)!important;box-shadow:none!important
-    }
-    .proof strong{font:600 23px/1 var(--display);color:var(--coral)!important;letter-spacing:-.06em}
-    .proof span{font:8px/1.5 var(--mono);color:#98aab4!important;letter-spacing:.055em;margin-top:7px}
-    .proof-note{margin:12px 0 0;color:#617681!important;font-size:8px}
-    /* Original architecture illustration */
-    .lab-panel{
-      position:relative;min-width:0;min-height:570px;overflow:hidden;isolation:isolate;
-      border:1px solid #2d424d;border-radius:15px;
-      background:
-        radial-gradient(ellipse at 50% 43%,rgba(116,201,239,.10),transparent 44%),
-        linear-gradient(145deg,#122432 0%,#0b1722 54%,#101d25 100%);
-      box-shadow:0 30px 90px rgba(0,0,0,.3);
-    }
-    .lab-panel:before{
-      content:"";position:absolute;inset:0;z-index:-1;opacity:.32;
-      background-image:linear-gradient(rgba(151,187,195,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(151,187,195,.11) 1px,transparent 1px);
-      background-size:30px 30px;mask-image:radial-gradient(ellipse at center,black,transparent 83%)
-    }
-    .lab-panel:after{
-      content:"";position:absolute;width:280px;height:280px;right:-115px;top:-130px;border-radius:50%;
-      border:1px solid rgba(215,247,106,.17);box-shadow:0 0 0 35px rgba(215,247,106,.025),0 0 0 75px rgba(215,247,106,.02);z-index:-1
-    }
-    .lab-panel-top,.lab-panel-bottom{
-      display:flex;justify-content:space-between;align-items:center;gap:12px;
-      padding:17px 20px;border-bottom:1px solid rgba(129,160,173,.2)
-    }
-    .lab-panel-top .mono{font-size:8px;color:#90a5af}
-    .lab-index{color:var(--coral)!important}
-    .lab-intro{padding:27px 30px 0}
-    .lab-intro>span{color:#8399a4;font-size:8px}
-    .lab-intro h2{
-      margin:8px 0 0;font:500 clamp(30px,3.4vw,42px)/1.03 var(--display);
-      letter-spacing:-.065em;color:#edf4f2!important
-    }
-    .lab-intro h2 em{font-style:normal;color:var(--coral)!important}
-    .lab-diagram{height:326px;max-width:520px;margin:10px auto 0;position:relative}
-    .lab-node{
-      position:absolute;width:174px;min-height:77px;padding:12px 13px;
-      display:flex;flex-direction:column;justify-content:center;gap:4px;
-      background:rgba(14,30,42,.94);border:1px solid #34505d;border-radius:8px;
-      box-shadow:0 12px 28px rgba(0,0,0,.19);z-index:2;transition:border-color .25s,transform .25s,background .25s
-    }
-    .lab-node:hover{border-color:var(--coral);background:#172b35;transform:translateY(-3px)}
-    .lab-node span{font:8px var(--mono);letter-spacing:.11em;color:#8ea4af}
-    .lab-node b{font:600 16px var(--display);letter-spacing:-.04em;color:#eff4f2}
-    .lab-node small{font:9px var(--sans);color:#92a7b1}
-    .node-context{top:4px;left:4px}
-    .node-retrieval{top:4px;right:4px}
-    .node-agent{bottom:49px;left:4px}
-    .node-eval{bottom:49px;right:4px}
-    .lab-connector{position:absolute;height:1px;background:linear-gradient(90deg,transparent,#5a8490,var(--coral),#5a8490,transparent);z-index:1;transform-origin:left center}
-    .con-one{top:43px;left:174px;width:168px}
-    .con-two{top:84px;left:260px;width:155px;transform:rotate(90deg);opacity:.55}
-    .con-three{bottom:87px;left:174px;width:168px}
-    .lab-core{
-      position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-      width:104px;height:104px;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;
-      background:radial-gradient(circle at 34% 28%,#284451,#11222d 72%);
-      border:1px solid rgba(215,247,106,.62);box-shadow:0 0 0 8px rgba(215,247,106,.055),0 0 42px rgba(215,247,106,.12);
-      z-index:3
-    }
-    .lab-core b{font:700 32px var(--display);letter-spacing:-.09em;color:var(--coral)}
-    .lab-core small{font:7px var(--mono);letter-spacing:.18em;color:#b0c0c4}
-    .core-orbit{position:absolute;inset:-14px;border:1px dashed rgba(215,247,106,.32);border-radius:50%;animation:spin 28s linear infinite}
-    .lab-feedback{
-      position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;align-items:center;gap:9px;
-      white-space:nowrap;font:7px var(--mono);letter-spacing:.12em;color:#7f969f
-    }
-    .feedback-line{height:1px;width:24px;background:var(--coral);box-shadow:0 0 9px rgba(215,247,106,.4)}
-    .lab-panel-bottom{border:0;border-top:1px solid rgba(129,160,173,.2);padding:14px 20px;position:absolute;left:0;right:0;bottom:0}
-    .lab-panel-bottom span{font:7px var(--mono);letter-spacing:.1em;color:#8ea3ad}
-    .lab-live-dot{display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px rgba(215,247,106,.1)}
-    .discipline-strip{
-      background:#0d1b25!important;border-block:1px solid #263a45!important;transform:none!important
-    }
-    .discipline-inner{padding:18px 0;gap:15px;justify-content:space-between}
-    .discipline-inner>.mono{color:#70838d!important;font-size:8px}
-    .discipline-inner>span:not(.mono){font:8px var(--mono);letter-spacing:.095em;color:#c1cdd0!important}
-    .discipline-inner>i{color:var(--coral)!important;font-style:normal;font-size:11px}
-    .section{padding:clamp(82px,9vw,118px) 0}
-    .section-head{gap:42px;margin-bottom:42px}
-    .kicker{font:8px var(--mono);letter-spacing:.16em;color:var(--coral)!important;margin-bottom:14px}
-    h2{font:600 clamp(38px,5vw,62px)/1.04 var(--display);letter-spacing:-.075em;color:#edf3f2!important}
-    h2 em{font-style:normal;font-weight:500;color:var(--coral)!important}
-    .section-intro{max-width:390px;font-size:14px;line-height:1.85;color:#9aabb4!important}
-    .about-lede{font:500 clamp(24px,2.7vw,34px)/1.36 var(--display);letter-spacing:-.05em;color:#e6eeed!important}
-    .about-text{font:400 14px/1.9 var(--sans);color:#a0b0b8!important}
-    .note-card{
-      min-height:300px;padding:29px 31px;border-radius:11px;transform:none!important;
-      border:1px solid #455b4c!important;background:linear-gradient(145deg,#172b27,#14231f)!important;
-      box-shadow:0 20px 48px rgba(0,0,0,.2)!important
-    }
-    .note-card:after{color:rgba(215,247,106,.06)}
-    .note-card p{font:500 clamp(30px,3.4vw,44px)/1.23 var(--display);letter-spacing:-.06em;color:#eaf2ec!important}
-    .note-card p em{font-style:normal;color:var(--coral)!important}
-    .note-foot{color:#8ba59a!important}
-    .skills-section,.experience-section{
-      background:#0b1721!important;border-block:1px solid #263844!important
-    }
-    .skill-grid{gap:12px}
-    .skill-card,.principle,.project,.info-card{
-      background:linear-gradient(150deg,#122330,#0e1b26)!important;
-      border:1px solid #2a3e49!important;border-radius:10px!important;
-      box-shadow:0 12px 34px rgba(0,0,0,.16)!important
-    }
-    .skill-card{padding:24px;transition:transform .25s,border-color .25s,background .25s}
-    .skill-card:hover,.principle:hover,.project:hover{
-      border-color:#718653!important;box-shadow:0 18px 42px rgba(0,0,0,.24)!important
-    }
-    .skill-card .icon{
-      width:40px;height:40px;border-radius:8px;background:#26331f!important;
-      color:var(--coral)!important;font-size:18px
-    }
-    .skill-card:nth-child(2) .icon{background:#1b3040!important;color:var(--blue)!important}
-    .skill-card:nth-child(3) .icon{background:#26223d!important;color:var(--purple)!important}
-    .skill-card h3{font:600 16px var(--display);color:#edf3f2!important}
-    .skill-card p,.principle p,.project p,.job ul,.info-card p{color:#9eafb8!important}
-    .chip{
-      padding:6px 9px;border-radius:4px!important;background:#152833!important;
-      border:1px solid #2c434e!important;color:#b9c8ce!important;font:8px var(--mono)
-    }
-    .principles-section{padding:clamp(82px,9vw,112px) 0;background:#080f17!important;border-block:1px solid #263844!important}
-    .principles-grid{gap:12px}
-    .principle{padding:25px 24px;background:linear-gradient(145deg,#101f2a,#0c1822)!important}
-    .principle-index,.project-meta .mono{font-size:8px;color:#91a8b1!important}
-    .principle h3{font:600 20px var(--display);letter-spacing:-.045em;color:#ecf2ef!important}
-    .projects-head{align-items:end}
-    .projects-grid{gap:15px}
-    .project{
-      min-height:400px;border-radius:10px!important;transition:transform .3s var(--ease),border-color .25s,box-shadow .25s!important
-    }
-    .project:hover{transform:translateY(-5px)!important}
-    .project-art{min-height:155px;border-bottom:1px solid #30434d!important}
-    .art-purple{background:radial-gradient(circle at 78% 24%,rgba(168,155,255,.18),transparent 42%),linear-gradient(140deg,#1a263a,#13202d)!important}
-    .art-peach{background:radial-gradient(circle at 78% 24%,rgba(215,247,106,.13),transparent 42%),linear-gradient(140deg,#1b2b2a,#14222a)!important}
-    .art-mint{background:radial-gradient(circle at 78% 24%,rgba(116,201,239,.17),transparent 42%),linear-gradient(140deg,#142b34,#13222d)!important}
-    .art-blue{background:radial-gradient(circle at 78% 24%,rgba(116,201,239,.15),transparent 42%),linear-gradient(140deg,#162b3c,#14202c)!important}
-    .art-yellow{background:radial-gradient(circle at 78% 24%,rgba(215,247,106,.14),transparent 42%),linear-gradient(140deg,#253128,#15222b)!important}
-    .art-word{font:700 clamp(35px,4.5vw,55px) var(--display);color:rgba(227,241,235,.13)!important}
-    .mini-window{background:rgba(9,21,30,.91)!important;border:1px solid #3a515c!important;border-radius:7px!important;box-shadow:0 15px 34px rgba(0,0,0,.3)!important;transform:none!important}
-    .mini-bar i{background:#5c707a!important}
-    .mini-line{background:#314650!important}
-    .mini-line.purple{background:#a89bff!important}.mini-line.peach{background:#d7f76a!important}.mini-line.green{background:#74c9ef!important}
-    .mini-nodes span{background:#1c3340!important;color:#c8e7e9!important;border:1px solid #3a5964}
-    .mini-nodes b{color:var(--coral)!important}
-    .project-content{padding:23px 24px}
-    .project h3{font:600 22px/1.2 var(--display);letter-spacing:-.05em;color:#edf3f2!important}
-    .project p{font-size:12px;line-height:1.85;color:#a3b2b9!important}
-    .project-meta{margin-bottom:13px}
-    .project-outcome{border-left:2px solid var(--coral)!important;background:linear-gradient(90deg,rgba(215,247,106,.075),transparent)!important;padding:9px 0 9px 12px}
-    .project-outcome strong{font:600 14px var(--display);color:#eaf2ea!important}
-    .project-outcome span{font:8px var(--mono);color:#91a4aa!important}
-    .project-actions a{font:700 10px var(--mono);letter-spacing:.04em;color:var(--coral)!important;border-color:#526642!important}
-    .project-actions a:hover{color:#fff!important;border-color:#fff!important}
-    /* One featured case study gives the work a clear editorial focal point. */
-    .project:nth-child(3){grid-column:1/-1;display:grid;grid-template-columns:minmax(270px,.86fr) 1.14fr;min-height:330px}
-    .project:nth-child(3) .project-art{height:100%;min-height:330px;border-bottom:0!important;border-right:1px solid #30434d}
-    .project:nth-child(3) .project-content{justify-content:center;padding:clamp(24px,4vw,48px)}
-    .project:nth-child(3) .project h3{font-size:clamp(25px,3vw,34px);max-width:540px}
-    .project:nth-child(3) .project-art .mini-window{width:min(78%,330px);height:118px}
-    .filter{background:#10222e!important;border:1px solid #2b414c!important;border-radius:5px!important;color:#afc0c6!important;font:9px var(--mono);padding:10px 13px}
-    .filter:hover{border-color:var(--coral)!important;color:var(--coral)!important}
-    .filter.active{background:var(--coral)!important;color:#10170b!important;border-color:var(--coral)!important;font-weight:700}
-    .timeline{border-color:#2c414c!important}
-    .job{border-color:#293d48!important;padding:32px 0}
-    .job-date{color:#8198a3!important;font-size:8px}
-    .job h3{font:600 20px var(--display);color:#ecf2f0}
-    .job-company{color:var(--coral)!important;font:600 12px var(--display)}
-    .job ul{font-size:13px;line-height:1.9}
-    .info-card{padding:27px!important}
-    .info-card h3{font:600 24px var(--display);letter-spacing:-.04em;color:#edf3f2}
-    .info-card a{color:var(--coral)!important}
-    .info-card hr{border-top-color:#2e424c!important}
-    .contact{padding:28px 0 82px}
-    .contact-card{
-      border:1px solid #3b514b!important;border-radius:12px!important;padding:clamp(34px,6vw,74px);
-      background:
-        radial-gradient(ellipse at 93% 10%,rgba(116,201,239,.12),transparent 34%),
-        linear-gradient(125deg,#142720,#101d27 68%,#172035)!important;
-      box-shadow:0 28px 70px rgba(0,0,0,.23)!important
-    }
-    .contact-card:after{color:rgba(215,247,106,.07)}
-    .contact-card h2{font:600 clamp(42px,6vw,72px)/1.02 var(--display);letter-spacing:-.075em;color:#eef3ee!important}
-    .contact-card h2 em{font-style:normal;color:var(--coral)!important}
-    .contact-card p:not(.kicker){color:#aabbb5!important;font-size:14px;line-height:1.85}
-    footer{color:#81939c!important}
-    .footer-top{border-color:#273b45!important}
-    .footer-links a{color:#a3b2b8!important;font:9px var(--mono);text-transform:uppercase;letter-spacing:.07em}
-    .footer-links a:hover{color:var(--coral)!important}
-    .copyright{font-size:8px;color:#71858f}
-    .reveal{transition:opacity .65s var(--ease),transform .65s var(--ease)}
-    @media(max-width:1050px){
-      .hero{grid-template-columns:minmax(0,.92fr) minmax(390px,1.08fr);gap:30px}
-      .lab-panel{min-height:550px}.lab-node{width:158px}.con-one,.con-three{width:145px}
-      .discipline-inner{justify-content:center;gap:14px}
-    }
-    @media(max-width:860px){
-      .hero{grid-template-columns:1fr;gap:34px;padding-top:64px;min-height:unset}
-      .hero-copy-column{max-width:760px}
-      h1{max-width:760px;font-size:clamp(58px,9vw,84px)}
-      .lab-panel{max-width:720px;width:100%;min-height:550px;margin-inline:auto}
-      .lab-diagram{max-width:500px}
-      .discipline-inner{justify-content:flex-start;gap:12px 18px}
-      .discipline-inner>.mono{width:100%}
-    }
-    @media(max-width:760px){
-      .wrap{width:calc(100% - 34px)}
-      .header{padding-top:7px}.nav{height:59px;padding:0 12px;border-radius:9px}
-      .nav-note{display:none}.brand{font-size:12px}.brand-mark{width:32px;height:32px}
-      .menu{display:block}.nav-links{
-        display:none;position:absolute;top:66px;left:0;right:0;padding:10px;
-        flex-direction:column;align-items:stretch;background:#101e29!important;border:1px solid #334955!important;
-        border-radius:9px;box-shadow:0 18px 40px rgba(0,0,0,.38)!important
-      }
-      .nav-links.open{display:flex}.nav-links a{padding:13px 14px}.nav-links .nav-cta{text-align:center}
-      .hero{padding-top:47px;padding-bottom:42px;gap:30px}
-      .hero-overline{margin-top:27px}h1{font-size:clamp(48px,11.6vw,72px);letter-spacing:-.08em}
-      .hero-copy{font-size:15px}.hero-actions{gap:17px}
-      .lab-panel{min-height:500px}.lab-intro{padding:23px 20px 0}
-      .lab-diagram{height:300px;margin-top:14px;max-width:460px}
-      .lab-node{width:150px;min-height:72px;padding:10px}
-      .node-context{left:8px}.node-retrieval{right:8px}.node-agent{left:8px;bottom:43px}.node-eval{right:8px;bottom:43px}
-      .con-one,.con-three{width:125px}.con-one{left:150px}.con-three{left:150px}
-      .lab-panel-bottom{padding:12px 14px}
-      .lab-panel-bottom span{font-size:6px}
-      .discipline-inner{padding:17px 0}.discipline-inner>span:not(.mono){font-size:8px}
-      .section{padding:75px 0}.section-head{display:block;margin-bottom:30px}
-      .section-intro{margin-top:14px}.about-grid{grid-template-columns:1fr;gap:28px}
-      .note-card{min-height:250px;padding:24px}.note-card p{margin:38px 0 30px}
-      .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .principles-grid{grid-template-columns:1fr}.projects-grid{grid-template-columns:1fr}
-      .project:nth-child(3){grid-column:auto;display:flex;min-height:unset}
-      .project:nth-child(3) .project-art{height:auto;min-height:160px;border-right:0;border-bottom:1px solid #30434d!important}
-      .project:nth-child(3) .project-content{padding:23px 24px}
-      .job{grid-template-columns:1fr;gap:8px;padding:25px 0}
-      .bottom-grid{grid-template-columns:1fr}.contact{padding-bottom:52px}.contact-card{padding:30px 24px}
-      .footer-top{display:block}.footer-links{margin-top:14px}
-    }
-    @media(max-width:520px){
-      .eyebrow{font-size:7px;letter-spacing:.09em;gap:7px}
-      .hero-proof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-      .proof{min-width:0;padding:10px 8px}.proof strong{font-size:20px}.proof span{font-size:6.5px;letter-spacing:.02em}
-      .lab-panel{min-height:480px}
-      .lab-panel-top{padding:13px 14px}.lab-panel-top .mono{font-size:6.5px}
-      .lab-intro{padding:21px 16px 0}.lab-intro h2{font-size:31px}
-      .lab-diagram{height:285px;margin-top:14px}
-      .lab-node{width:132px;min-height:68px;padding:8px}
-      .lab-node span{font-size:6px}.lab-node b{font-size:13px}.lab-node small{font-size:7px}
-      .node-context{left:5px}.node-retrieval{right:5px}.node-agent{left:5px;bottom:40px}.node-eval{right:5px;bottom:40px}
-      .con-one,.con-three{width:102px}.con-one{left:132px}.con-three{left:132px}
-      .lab-core{width:82px;height:82px}.lab-core b{font-size:26px}.core-orbit{inset:-10px}
-      .lab-feedback{font-size:6px;bottom:4px}
-      .discipline-inner{gap:10px 13px}
-      .discipline-inner>span:not(.mono){font-size:7px}
-      .skill-grid{grid-template-columns:1fr}
-      .filters{gap:5px}.filter{padding:9px 10px;font-size:8px}
-      .project-content{padding:20px}
-      .project h3{font-size:21px}
-      .contact-card h2{font-size:43px}
-    }
-    @media(prefers-reduced-motion:reduce){
-      .pulse,.core-orbit{animation:none!important}
-      .lab-node,.skill-card,.principle,.project,.reveal{transition:none!important}
-      .reveal{opacity:1;transform:none}
-    }
-
-  
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dfe9e6">
+<meta name="description" content="Varshitha Chappidi — AI/ML Engineer building reliable LLM applications, RAG systems, evaluation pipelines, and agent workflows. Explore an interactive 3D portfolio.">
+<meta property="og:title" content="Varshitha Chappidi — AI Engineer">
+<meta property="og:description" content="An interactive portfolio exploring AI engineering, production systems, research, and open-source projects.">
+<title>Varshitha Chappidi — AI Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#18272c;--muted:#627279;--paper:#f5f4ec;--glass:rgba(250,250,244,.88);--line:rgba(38,61,67,.15);--teal:#397f7b;--mint:#9ac9b8;--orange:#e2a16e;--shadow:0 18px 55px rgba(28,49,53,.14);--mono:"DM Mono",monospace;--sans:"DM Sans",sans-serif;--display:"Space Grotesk",sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#dfe9e6;color:var(--ink);font:15px/1.6 var(--sans);overflow-x:hidden}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--orange);outline-offset:4px}::selection{background:#b7d8cd;color:#15272c}
+#world{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0;touch-action:none}
+.skywash{position:fixed;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(239,246,241,.22),transparent 32%,rgba(30,57,60,.08));}
+.topbar{position:fixed;z-index:20;top:18px;left:22px;right:22px;display:flex;align-items:center;gap:20px;pointer-events:none}
+.brand,.nav,.top-actions{pointer-events:auto}.brand{display:flex;align-items:center;gap:11px;padding:9px 14px 9px 9px;background:var(--glass);border:1px solid rgba(255,255,255,.85);border-radius:999px;box-shadow:0 8px 26px rgba(29,54,57,.09);backdrop-filter:blur(16px)}
+.brand-mark{width:37px;height:37px;border-radius:50%;display:grid;place-items:center;background:#244c4d;color:#f4f5eb;font:600 12px var(--mono);letter-spacing:-.04em}.brand-copy{display:flex;flex-direction:column;line-height:1.1}.brand-copy strong{font:700 12px var(--display);letter-spacing:.01em}.brand-copy small{font:9px var(--mono);letter-spacing:.12em;color:#75848a;margin-top:4px}
+.nav{display:flex;align-items:center;gap:3px;margin:auto;padding:7px;background:rgba(247,248,241,.76);border:1px solid rgba(255,255,255,.86);border-radius:999px;backdrop-filter:blur(16px);box-shadow:0 8px 26px rgba(29,54,57,.07)}
+.nav button,.text-link{background:transparent;border:0;padding:9px 13px;border-radius:999px;font-size:12px;color:#586b70;cursor:pointer;transition:.2s}.nav button:hover,.nav button.active{background:#264b4b;color:#f6f5ed}.top-actions{display:flex;gap:8px}.text-link{background:var(--glass);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 26px rgba(29,54,57,.07);font:10px var(--mono);letter-spacing:.04em;color:#315253}
+.intro{position:fixed;z-index:10;left:28px;bottom:30px;width:min(390px,calc(100vw - 56px));padding:23px 25px 21px;border:1px solid rgba(255,255,255,.8);border-radius:23px;background:var(--glass);backdrop-filter:blur(18px);box-shadow:var(--shadow);transition:opacity .25s,transform .25s}
+.eyebrow{display:flex;align-items:center;gap:9px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#607a78}.pulse{width:7px;height:7px;border-radius:50%;background:#5eaa83;box-shadow:0 0 0 5px rgba(94,170,131,.12)}
+.intro h1{font:700 clamp(30px,4vw,47px)/1.02 var(--display);letter-spacing:-.065em;margin:13px 0 10px}.intro h1 span{color:var(--teal)}.intro p{margin:0;color:#64757a;font-size:13px;max-width:310px}.intro-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}.intro-foot span{font:9px var(--mono);letter-spacing:.08em;color:#7d8a8e;text-transform:uppercase}.scroll-tag{display:inline-flex;align-items:center;gap:7px;color:#2f6966;font-size:11px;font-weight:700}
+.hint{position:fixed;z-index:10;right:27px;bottom:30px;padding:13px 16px;border:1px solid rgba(255,255,255,.84);border-radius:15px;background:rgba(250,250,244,.78);backdrop-filter:blur(14px);box-shadow:0 8px 25px rgba(29,54,57,.08);color:#607378;font:9px/1.8 var(--mono);letter-spacing:.06em;text-transform:uppercase}.hint b{color:#315c5a;font-weight:500}
+.room-tag{position:fixed;z-index:9;top:104px;left:50%;transform:translateX(-50%);font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase;color:#58706e;background:rgba(247,248,241,.52);border:1px solid rgba(255,255,255,.5);padding:8px 13px;border-radius:999px;backdrop-filter:blur(12px);white-space:nowrap}
+.panel{position:fixed;z-index:30;right:22px;top:92px;bottom:22px;width:min(430px,calc(100vw - 44px));background:rgba(249,249,242,.96);border:1px solid white;border-radius:25px;box-shadow:0 28px 90px rgba(20,44,48,.24);backdrop-filter:blur(22px);padding:25px;overflow:auto;transform:translateX(calc(100% + 35px));transition:transform .42s cubic-bezier(.2,.8,.2,1)}.panel.open{transform:translateX(0)}.panel-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:25px}.panel-kicker{font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#75908b}.close{border:1px solid var(--line);background:white;width:35px;height:35px;border-radius:50%;cursor:pointer;font-size:19px;line-height:1}.panel h2{font:700 34px/1.05 var(--display);letter-spacing:-.06em;margin:0 0 14px}.panel .lead{font-size:14px;color:#607278;margin:0 0 22px}.panel h3{font:700 13px var(--display);margin:24px 0 8px}.panel p{font-size:13px;color:#627379}.panel ul{padding-left:18px;color:#52686d;font-size:13px}.panel li{margin:7px 0}.panel-card{padding:14px 15px;margin:10px 0;border:1px solid #e0e6df;border-radius:14px;background:rgba(255,255,255,.72)}.panel-card strong{display:block;font:600 13px var(--display);color:#28494a}.panel-card small{display:block;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#8a9997;margin:3px 0 6px}.panel-card p{margin:0;font-size:12px}.panel-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.panel-links a{font-size:11px;font-weight:700;color:#fff;background:#2d5e5b;border-radius:999px;padding:10px 14px}.panel-links a.alt{color:#315b58;background:#e4ede6;border:1px solid #d3e0d8}
+.text-version{position:relative;z-index:40;margin-top:100vh;background:#f7f6ef;padding:68px 24px 55px;box-shadow:0 -12px 40px rgba(28,49,53,.08)}.text-wrap{max-width:1000px;margin:auto}.text-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:1px solid #dce3da;padding-bottom:24px;margin-bottom:36px}.text-head h2{font:700 clamp(30px,5vw,52px)/1 var(--display);letter-spacing:-.06em;margin:0}.text-head p{max-width:350px;font-size:12px;color:#687a7b;margin:0}.text-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}.text-section{padding:23px;border:1px solid #e1e7de;border-radius:18px;background:#fffdf7}.text-section.wide{grid-column:1/-1}.text-section h3{font:700 18px var(--display);margin:0 0 12px}.text-section p,.text-section li{font-size:13px;color:#617278}.text-section ul{padding-left:18px}.text-section a{color:#286c68;text-decoration:underline;text-underline-offset:3px}.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.metric{padding:14px;border-radius:14px;background:#eff4ed}.metric strong{display:block;font:700 25px var(--display);letter-spacing:-.05em;color:#2d6963}.metric span{font:9px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:#778782}
+.footer{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;margin-top:26px;padding-top:20px;border-top:1px solid #dce3da;color:#7a8886;font:9px var(--mono);letter-spacing:.08em;text-transform:uppercase}.footer a{color:#2f6a66}
+.toast{position:fixed;z-index:50;left:50%;top:82px;transform:translate(-50%,-8px);padding:10px 15px;border-radius:999px;background:#244c4d;color:#eff4ed;font:10px var(--mono);letter-spacing:.05em;opacity:0;pointer-events:none;transition:.25s}.toast.show{opacity:1;transform:translate(-50%,0)}
+.fallback{display:none;position:fixed;z-index:5;inset:0;place-items:center;text-align:center;padding:30px;color:#3c5c5d}.fallback.show{display:grid}.fallback div{max-width:420px;background:var(--glass);padding:28px;border-radius:22px}
+@media(max-width:900px){.topbar{left:12px;right:12px;top:12px;gap:8px}.nav{gap:0}.nav button{padding:8px 9px;font-size:10px}.brand{padding-right:10px}.brand-copy small{display:none}.text-link{padding:9px 10px}.intro{left:16px;bottom:16px;width:min(340px,calc(100vw - 32px));padding:18px 19px}.hint{right:16px;bottom:16px}.room-tag{top:88px}}
+@media(max-width:640px){.topbar{flex-wrap:wrap;align-items:flex-start}.brand{padding:6px 10px 6px 6px}.brand-mark{width:33px;height:33px}.brand-copy strong{font-size:10px}.nav{order:3;width:100%;overflow:auto;justify-content:flex-start;scrollbar-width:none;background:rgba(247,248,241,.86)}.nav::-webkit-scrollbar{display:none}.nav button{flex:0 0 auto;padding:8px 11px}.top-actions{margin-left:auto}.room-tag{top:142px;font-size:9px}.intro{bottom:15px}.intro h1{font-size:31px}.intro p{font-size:12px}.hint{display:none}.panel{top:178px;right:10px;bottom:10px;width:calc(100vw - 20px);padding:20px}.text-version{padding:52px 16px 40px}.text-head{display:block}.text-head p{margin-top:12px}.text-grid{grid-template-columns:1fr}.text-section.wide{grid-column:auto}.metric-grid{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-  <div class="progress" id="progress" aria-hidden="true"></div>
-  <header class="header">
-    <nav class="nav wrap" aria-label="Main navigation">
-      <a class="brand" href="#home"><span class="brand-mark">VC</span><span>Varshitha Chappidi</span></a>
-      <span class="nav-note mono">AI ENGINEERING · GENAI & AGENT SYSTEMS</span>
-      <button class="menu" id="menu" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
-      <div class="nav-links" id="navLinks">
-        <a href="#about">About</a><a href="#skills">Expertise</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a class="nav-cta" href="#contact">Let's talk ↗</a>
-      </div>
-    </nav>
-  </header>
-  <main>
-    <section class="hero wrap" id="home">
-      <div class="hero-copy-column">
-        <div class="eyebrow mono"><span class="pulse"></span> APPLIED AI ENGINEER <i></i> LLM SYSTEMS · AGENTS · EVALUATION</div>
-        <p class="hero-overline mono">ENGINEERING INTELLIGENCE FOR THE REAL WORLD</p>
-        <h1>Building AI that <em>works beyond the demo.</em></h1>
-        <p class="hero-copy">I’m Varshitha Chappidi. I turn modern model capabilities into grounded applications, reliable agent workflows, and measurable product outcomes—through thoughtful engineering and rigorous evaluation.</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="#projects">Explore selected work <span>↗</span></a><a class="btn btn-link" href="mailto:varshithachappidi586@gmail.com">Start a conversation ↗</a></div>
-        <div class="hero-proof">
-          <div class="proof"><strong>82%</strong><span>RECALL@5 · +8 PT</span></div>
-          <div class="proof"><strong>84%</strong><span>AGENT TASK SUCCESS</span></div>
-          <div class="proof"><strong>0.85</strong><span>NLP MACRO F1</span></div>
-        </div>
-        <p class="proof-note mono">RESULTS FROM DISTINCT, DEFINED EVALUATION SETS</p>
-      </div>
-      <div class="lab-panel" role="img" aria-label="AI engineering reference architecture showing context ingestion, hybrid retrieval, agent orchestration, and evaluation connected in a measured feedback loop">
-        <div class="lab-panel-top"><span class="mono">VC / APPLIED INTELLIGENCE LAB</span><span class="lab-index mono">SYSTEM STUDY 001</span></div>
-        <div class="lab-intro"><span class="mono">A PRACTICAL VIEW OF AI</span><h2>From signal<br>to <em>decision.</em></h2></div>
-        <div class="lab-diagram">
-          <div class="lab-node node-context"><span>01 / CONTEXT</span><b>Ingest</b><small>Documents · data</small></div>
-          <div class="lab-connector con-one" aria-hidden="true"></div>
-          <div class="lab-node node-retrieval"><span>02 / RETRIEVAL</span><b>Retrieve</b><small>Hybrid search · rank</small></div>
-          <div class="lab-connector con-two" aria-hidden="true"></div>
-          <div class="lab-node node-agent"><span>03 / ORCHESTRATION</span><b>Reason & act</b><small>Tools · guardrails</small></div>
-          <div class="lab-connector con-three" aria-hidden="true"></div>
-          <div class="lab-node node-eval"><span>04 / EVALUATION</span><b>Verify</b><small>Evidence · tests</small></div>
-          <div class="lab-feedback"><span class="feedback-line"></span><span>OBSERVE · MEASURE · IMPROVE</span></div>
-          <div class="lab-core"><span class="core-orbit"></span><b>AI</b><small>SYSTEMS</small></div>
-        </div>
-        <div class="lab-panel-bottom"><span><i class="lab-live-dot"></i> BUILT FOR RELIABILITY</span><span>PYTHON / LLM / RAG / AGENTS</span></div>
-      </div>
-    </section>
-    <section class="discipline-strip" aria-label="Engineering focus">
-      <div class="wrap discipline-inner">
-        <span class="mono">THE ENGINEERING STACK</span>
-        <span>LLM APPLICATIONS</span><i>✳</i><span>RETRIEVAL SYSTEMS</span><i>✳</i><span>AGENT ORCHESTRATION</span><i>✳</i><span>EVALUATION</span><i>✳</i><span>PRODUCTION MLOPS</span>
-      </div>
-    </section>
-    <section class="section wrap" id="about">
-      <div class="section-head reveal"><div><p class="kicker">01 / A LITTLE ABOUT ME</p><h2>Curious by nature.<br><em>Rigorous by practice.</em></h2></div><p class="section-intro">Strong AI products are engineered end to end: data quality, retrieval, model behavior, evaluation, and the systems that hold them together.</p></div>
-      <div class="about-grid">
-        <div class="reveal">
-          <p class="about-lede">I connect model capabilities to real product outcomes through carefully designed, tested, and observable AI systems.</p>
-          <p class="about-text">In my current role at Scale, I develop retrieval-augmented generation pipelines, LLM evaluation tools, and tool-using agent workflows. I enjoy finding the small changes that create real improvements—better retrieval, clearer evaluation, more reliable tools, and faster feedback loops.</p>
-          <p class="about-text">Previously at Observe.AI, I built conversational NLP systems for intent classification, sentiment analysis, and call-quality workflows. Across both roles, I’ve partnered with product, engineering, and data teams to make model behavior understandable and useful.</p>
-          <a class="btn btn-link" href="#experience">See my experience ↗</a>
-        </div>
-        <aside class="note-card reveal"><div class="mono">A WORKING POINT OF VIEW · NOTE 001</div><p>Design for failure.<br>Measure the behavior.<br><em>Ship with evidence.</em></p><div class="note-foot mono"><span>PYTHON</span><span>MODELS</span><span>PEOPLE</span></div></aside>
-      </div>
-    </section>
-    <section class="section skills-section" id="skills"><div class="wrap">
-      <div class="section-head reveal"><div><p class="kicker">02 / THE TOOLKIT</p><h2>Tools are useful.<br><em>Judgment makes them work.</em></h2></div><p class="section-intro">A practical stack spanning machine learning, GenAI systems, retrieval, backend development, and production workflows.</p></div>
-      <div class="skill-grid">
-        <article class="skill-card reveal"><div class="icon">⌘</div><h3>Machine Learning & NLP</h3><p>Developing, fine-tuning, and evaluating models for real-world language and classification tasks.</p><div class="chips"><span class="chip">PyTorch</span><span class="chip">Hugging Face</span><span class="chip">BERT</span><span class="chip">scikit-learn</span><span class="chip">Transformers</span></div></article>
-        <article class="skill-card reveal"><div class="icon">✳</div><h3>Generative AI & Agents</h3><p>Building grounded LLM experiences and dependable tool-using workflows.</p><div class="chips"><span class="chip">RAG</span><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">Tool calling</span><span class="chip">Pydantic</span></div></article>
-        <article class="skill-card reveal"><div class="icon">⌕</div><h3>Retrieval & Evaluation</h3><p>Improving evidence quality and turning model behavior into measurable signals.</p><div class="chips"><span class="chip">Embeddings</span><span class="chip">BM25</span><span class="chip">Hybrid search</span><span class="chip">Reranking</span><span class="chip">Recall@K</span></div></article>
-        <article class="skill-card reveal"><div class="icon">↗</div><h3>Backend & MLOps</h3><p>Taking AI services from experiments to repeatable, observable deployments.</p><div class="chips"><span class="chip">FastAPI</span><span class="chip">Docker</span><span class="chip">AWS</span><span class="chip">MLflow</span><span class="chip">CI/CD</span></div></article>
-        <article class="skill-card reveal"><div class="icon">▤</div><h3>Programming & Data</h3><p>Building robust data workflows with reproducible processing and validation.</p><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">Pandas</span><span class="chip">NumPy</span><span class="chip">PostgreSQL</span></div></article>
-        <article class="skill-card reveal"><div class="icon">✓</div><h3>Engineering Practice</h3><p>Writing testable systems, learning from failures, and collaborating across teams.</p><div class="chips"><span class="chip">Pytest</span><span class="chip">Git</span><span class="chip">Regression tests</span><span class="chip">Code reviews</span></div></article>
-      </div>
-    </div></section>
-    <section class="principles-section">
-      <div class="wrap">
-        <div class="principles-heading reveal">
-          <p class="kicker">03 / ENGINEERING PRINCIPLES</p>
-          <h2>Capability is the start.<br><em>Reliability is the work.</em></h2>
-        </div>
-        <div class="principles-grid">
-          <article class="principle reveal"><span class="principle-index mono">01 / EVIDENCE FIRST</span><h3>Ground the answer.</h3><p>Build retrieval and response paths that make sources traceable, uncertainty visible, and unsupported answers easier to catch.</p></article>
-          <article class="principle reveal"><span class="principle-index mono">02 / EVALUATE CONTINUOUSLY</span><h3>Measure the behavior.</h3><p>Use golden datasets, targeted metrics, regression checks, and human review to understand where a model succeeds—and where it fails.</p></article>
-          <article class="principle reveal"><span class="principle-index mono">03 / ENGINEER FOR REALITY</span><h3>Make it dependable.</h3><p>Use validated tool calls, bounded retries, observability, and human approval where system actions carry real consequences.</p></article>
-        </div>
-      </div>
-    </section>
-    <section class="section wrap" id="projects">
-      <div class="section-head projects-head reveal"><div><p class="kicker">04 / SELECTED WORK · 06 BUILDS</p><h2>Selected engineering<br><em>case studies.</em></h2></div><div><p class="section-intro" style="margin-bottom:18px">Selected systems across retrieval, agent reliability, model adaptation, and creative AI—each with a clear problem, engineering approach, and evidence.</p><div class="filters" role="group" aria-label="Filter projects"><button class="filter active" data-filter="all" aria-pressed="true">All projects</button><button class="filter" data-filter="genai" aria-pressed="false">GenAI / RAG</button><button class="filter" data-filter="agents" aria-pressed="false">Agents</button><button class="filter" data-filter="ml" aria-pressed="false">ML / NLP</button></div></div></div>
-      <div class="projects-grid">
-        <article class="project reveal" data-category="genai">
-          <div class="project-art art-purple"><div class="mini-window"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-line purple"></div><div class="mini-line"></div><div class="mini-line short"></div></div><span class="art-word">RAG / 01</span></div>
-          <div class="project-content"><div class="project-meta"><span class="mono">GENAI · RETRIEVAL</span><span class="mono">01 / 06</span></div><h3>Grounded Knowledge Assistant with Hybrid Retrieval</h3><p>A document-QA MVP combining lexical and TF-IDF retrieval, reciprocal-rank fusion, source-linked evidence, and evidence-based abstention. Includes FastAPI endpoints, tests, Docker, and a PostgreSQL/pgvector extension schema.</p><div class="chips"><span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">Hybrid search</span><span class="chip">RAG</span></div><div class="project-actions"><a href="https://github.com/VarshithaChappidi/Grounded-Knowledge-Assistant-with-Hybrid-Retrieval" target="_blank" rel="noopener noreferrer">View project ↗</a></div></div>
-        </article>
-        <article class="project reveal" data-category="agents">
-          <div class="project-art art-peach"><div class="mini-window"><div class="mini-nodes"><span>INPUT</span><b>→</b><span>AGENT</span><b>→</b><span>REVIEW</span></div><div class="mini-line peach" style="margin-top:15px"></div><div class="mini-line short"></div></div><span class="art-word">AGENT / 02</span></div>
-          <div class="project-content"><div class="project-meta"><span class="mono">AGENTIC AI · RELIABILITY</span><span class="mono">02 / 06</span></div><h3>Tool-Using Agent Reliability & Evaluation Harness</h3><div class="project-outcome"><strong>Human approval gates</strong><span>Bounded retries · structured tool outcomes · safe state changes</span></div><p>A LangGraph support-workflow demo exercising bounded retries, structured tool outcomes, ambiguous requests, prompt-injection-like inputs, and human approval before proposed state-changing actions.</p><div class="chips"><span class="chip">LangGraph</span><span class="chip">Tool calling</span><span class="chip">Evaluation</span><span class="chip">Human review</span></div><div class="project-actions"><a href="https://github.com/VarshithaChappidi/Tool-Using-Agent-Reliability-and-Evaluation-Harness" target="_blank" rel="noopener noreferrer">View project ↗</a></div></div>
-        </article>
-        <article class="project reveal" data-category="genai">
-          <div class="project-art art-mint"><div class="mini-window"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-line green"></div><div class="mini-line"></div><div class="mini-line short green"></div></div><span class="art-word">EVAL / 03</span></div>
-          <div class="project-content"><div class="project-meta"><span class="mono">GENAI · EVALUATION</span><span class="mono">03 / 06</span></div><h3>Financial RAG Evaluation & Grounded Answering Agent</h3><div class="project-outcome"><strong>Evidence-led retrieval</strong><span>SEC 10-K filings · 5 banks · citations and numeric verification</span></div><p>Retrieval and grounded-answering over SEC 10-K filings for five banks, using BM25 and dense retrieval, reciprocal-rank fusion, cross-encoder reranking, source citations, numeric verification, refusal behavior, and automated tests.</p><div class="chips"><span class="chip">BM25</span><span class="chip">Reranking</span><span class="chip">SEC filings</span><span class="chip">Citations</span></div><div class="project-actions"><a href="https://github.com/VarshithaChappidi/financial-rag-eval" target="_blank" rel="noopener noreferrer">View project ↗</a></div></div>
-        </article>
-        <article class="project reveal" data-category="ml">
-          <div class="project-art art-blue"><div class="mini-window"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-line purple"></div><div class="mini-line"></div><div class="mini-line peach"></div></div><span class="art-word">NLP / 04</span></div>
-          <div class="project-content"><div class="project-meta"><span class="mono">MACHINE LEARNING · NLP</span><span class="mono">04 / 06</span></div><h3>Conversation Intelligence Classification Benchmark</h3><p>A conversational NLP benchmark focused on intent classification, model comparison, per-class metrics, and error analysis—building on my experience with speech transcripts and BERT fine-tuning.</p><div class="chips"><span class="chip">BERT</span><span class="chip">PyTorch</span><span class="chip">Classification</span><span class="chip">Macro F1</span></div><div class="project-actions"><a href="https://github.com/VarshithaChappidi/conversation-intelligence-classification-benchmark" target="_blank" rel="noopener noreferrer">View project ↗</a></div></div>
-        </article>
-        <article class="project reveal" data-category="ml">
-          <div class="project-art art-yellow"><div class="mini-window"><div class="mini-bar"><i></i><i></i><i></i></div><div class="mini-line green"></div><div class="mini-line purple"></div><div class="mini-line short"></div></div><span class="art-word">QLORA / 05</span></div>
-          <div class="project-content"><div class="project-meta"><span class="mono">LLM FINE-TUNING · TEXT-TO-SQL</span><span class="mono">05 / 06</span></div><h3>Text-to-SQL Fine-Tuning with QLoRA</h3><div class="project-outcome"><strong>57.0% → 77.3%</strong><span>Normalized SQL exact match · 300 held-out questions</span></div><p>Fine-tuned Qwen2.5-Coder-3B-Instruct using 4-bit QLoRA on 5,000 examples. Normalized SQL exact match improved from 57.0% to 77.3% on 300 held-out questions.</p><div class="chips"><span class="chip">QLoRA</span><span class="chip">Qwen2.5-Coder</span><span class="chip">SQL</span><span class="chip">Hugging Face</span></div><div class="project-actions"><a href="https://github.com/VarshithaChappidi/text2sql-qlora" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://huggingface.co/Varshitha2603/qwen2.5-coder-3b-text2sql-qlora" target="_blank" rel="noopener noreferrer">Model ↗</a></div></div>
-        </article>
-        <article class="project reveal" data-category="agents">
-          <div class="project-art art-peach"><div class="mini-window"><div class="mini-nodes"><span>PROMPT</span><b>→</b><span>SCENE</span><b>→</b><span>VIDEO</span></div><div class="mini-line peach" style="margin-top:15px"></div></div><span class="art-word">CREATE / 06</span></div>
-          <div class="project-content"><div class="project-meta"><span class="mono">CREATIVE AI · LIVE DEMO</span><span class="mono">06 / 06</span></div><h3>Pika PACE — Autonomous Generative Video Studio</h3><p>An agent-first creative studio prototype with natural-language scene prompts, storyboard and timeline controls, camera-motion concepts, and a Model MCP configuration experience.</p><div class="chips"><span class="chip">Agent workflows</span><span class="chip">Creative AI</span><span class="chip">MCP</span><span class="chip">Product prototype</span></div><div class="project-actions"><a href="https://agenticai-lime-five.vercel.app/" target="_blank" rel="noopener noreferrer">Open live demo ↗</a></div></div>
-        </article>
-      </div>
-    </section>
-    <section class="section experience-section" id="experience"><div class="wrap">
-      <div class="section-head reveal"><div><p class="kicker">05 / EXPERIENCE</p><h2>From model experiments<br><em>to dependable systems.</em></h2></div><p class="section-intro">From conversational intelligence to frontier agent workflows, with a consistent focus on model quality and product usefulness.</p></div>
-      <div class="timeline">
-        <article class="job reveal"><div class="job-date mono">JAN 2025 — PRESENT<br>UNITED STATES</div><div><h3>Frontier Agents Engineer (Applied AI)</h3><p class="job-company">Scale</p><ul><li>Improved RAG Recall@5 from 74% to 82% across 300 labeled queries through chunking improvements, hybrid retrieval, and reranking.</li><li>Built reusable LLM evaluation pipelines for groundedness, instruction adherence, and tool-use correctness, combining automated checks with human-reviewed rubrics.</li><li>Implemented LangGraph workflows with validated tool calls, bounded retries, and human-review checkpoints; raised task completion from 76% to 84% across 150 evaluation scenarios.</li><li>Reduced benchmark runtime from 45 to 36 minutes through bounded concurrency and batched preprocessing; deployed FastAPI and Docker services on AWS with MLflow tracking and monitoring.</li></ul><div class="chips"><span class="chip">Python</span><span class="chip">LangGraph</span><span class="chip">RAG</span><span class="chip">FastAPI</span><span class="chip">AWS</span><span class="chip">MLflow</span></div></div></article>
-        <article class="job reveal"><div class="job-date mono">JUN 2021 — JUL 2023<br>INDIA</div><div><h3>AI Engineer</h3><p class="job-company">Observe.AI</p><ul><li>Developed NLP pipelines for intent classification, sentiment analysis, and conversation tagging from speech transcripts.</li><li>Fine-tuned BERT intent classifiers using PyTorch and Hugging Face, improving Macro F1 from 0.79 to 0.85 on 1,500 held-out utterances.</li><li>Implemented call-quality checks for greetings, required disclosures, and script adherence, reducing median review time from 6 to 5 minutes per call in a controlled 100-call review.</li><li>Packaged NLP models as FastAPI services with Docker, input validation, prediction logging, and versioned model artifacts.</li></ul><div class="chips"><span class="chip">PyTorch</span><span class="chip">BERT</span><span class="chip">NLP</span><span class="chip">Docker</span><span class="chip">FastAPI</span></div></div></article>
-      </div>
-    </div></section>
-    <section class="section wrap" id="research">
-      <div class="section-head reveal"><div><p class="kicker">06 / EDUCATION & RESEARCH</p><h2>Grounded in computing.<br><em>Curious about what’s next.</em></h2></div><p class="section-intro">Formal study in computer science, complemented by peer-reviewed research in gesture recognition and interaction.</p></div>
-      <div class="bottom-grid">
-        <article class="info-card reveal"><p class="kicker">EDUCATION</p><h3>Master of Science</h3><p><strong>Computer and Information Science</strong><br>University of North Texas, USA<br>August 2023 – May 2025</p><hr style="border:0;border-top:1px solid var(--line);margin:22px 0"><h3>Bachelor of Science</h3><p><strong>Computer Science</strong><br>K L University, India<br>June 2019 – May 2023</p></article>
-        <article class="info-card reveal"><p class="kicker">IEEE PUBLICATION · ICAAIC 2023</p><h3>Interactive Projection Technology Using Hand Gesture Recognition with Attention Mechanism and ResNet</h3><p>Co-authored a peer-reviewed paper on an attention- and ResNet-based hand-gesture recognition system for touchless presentation navigation.</p><p><a href="https://doi.org/10.1109/ICAAIC56838.2023.10141150" target="_blank" rel="noopener noreferrer">Read the publication ↗</a></p></article>
-      </div>
-    </section>
-    <section class="contact wrap" id="contact">
-      <div class="contact-card reveal"><p class="kicker">07 / CONTACT</p><h2>Have a good problem?<br>Let’s make it <em>interesting.</em></h2><p>I’m always happy to connect with teams working on Applied AI, GenAI products, retrieval systems, and reliable agents.</p><div class="contact-actions"><a class="btn btn-primary" href="mailto:varshithachappidi586@gmail.com">Email me ↗</a><a class="btn btn-link" href="https://www.linkedin.com/in/chappidi-varshitha/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a class="btn btn-link" href="https://github.com/VarshithaChappidi" target="_blank" rel="noopener noreferrer">GitHub ↗</a></div></div>
-    </section>
-  </main>
-  <footer class="wrap"><div class="footer-top"><div class="copyright">© 2026 VARSHITHA CHAPPIDI · MADE WITH CURIOSITY ✳</div><div class="footer-links"><a href="#home">Back to top ↑</a><a href="mailto:varshithachappidi586@gmail.com">Email</a><a href="https://www.linkedin.com/in/chappidi-varshitha/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://github.com/VarshithaChappidi" target="_blank" rel="noopener noreferrer">GitHub</a></div></div></footer>
-  <script>
-    (() => {
-      const progress=document.getElementById('progress');
-      const update=()=>{const max=document.documentElement.scrollHeight-innerHeight;progress.style.width=(max>0?Math.max(0,Math.min(100,scrollY/max*100)):0)+'%'};
-      addEventListener('scroll',update,{passive:true});addEventListener('resize',update,{passive:true});update();
-      const menu=document.getElementById('menu'),nav=document.getElementById('navLinks');
-      menu.addEventListener('click',()=>{const open=menu.getAttribute('aria-expanded')!=='true';menu.setAttribute('aria-expanded',String(open));menu.setAttribute('aria-label',open?'Close navigation menu':'Open navigation menu');nav.classList.toggle('open',open)});
-      nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigation menu');nav.classList.remove('open')}));
-      const buttons=document.querySelectorAll('.filter'),cards=document.querySelectorAll('.project');
-      buttons.forEach(button=>button.addEventListener('click',()=>{const filter=button.dataset.filter;buttons.forEach(b=>{const active=b===button;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});cards.forEach(card=>{card.hidden=filter!=='all'&&card.dataset.category!==filter})}));
-      const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if(!reduce&&'IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});document.querySelectorAll('.reveal').forEach((el,i)=>{el.style.setProperty('--delay',(i%4)*70+'ms');observer.observe(el)})}else{document.querySelectorAll('.reveal').forEach(el=>el.classList.add('visible'))}
-      if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.project').forEach(card=>{card.addEventListener('pointermove',e=>{const r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;card.style.transform='perspective(1000px) rotateX('+(-y*1.5)+'deg) rotateY('+(x*1.5)+'deg) translateY(-4px)'});card.addEventListener('pointerleave',()=>card.style.transform='')})}
-    })();
-  </script>
+<canvas id="world" aria-label="Interactive 3D portfolio house. Select a room to explore Varshitha's work."></canvas>
+<div class="skywash"></div>
+<header class="topbar">
+  <a class="brand" href="#home" aria-label="Varshitha Chappidi home">
+    <span class="brand-mark">VC</span><span class="brand-copy"><strong>VARSHITHA CHAPPIDI</strong><small>AI ENGINEER · PERSONAL SPACE</small></span>
+  </a>
+  <nav class="nav" aria-label="Explore rooms">
+    <button class="active" data-room="about">About</button>
+    <button data-room="experience">Experience</button>
+    <button data-room="projects">Projects</button>
+    <button data-room="research">Research</button>
+    <button data-room="contact">Contact</button>
+  </nav>
+  <div class="top-actions"><a class="text-link" href="#text-version">TEXT VERSION ↗</a></div>
+</header>
+<div class="room-tag" id="roomTag">DRAG TO EXPLORE · SELECT A ROOM</div>
+<section class="intro" id="intro">
+  <div class="eyebrow"><span class="pulse"></span> APPLIED AI · LLM SYSTEMS · AGENTIC WORKFLOWS</div>
+  <h1>Building AI that works <span>in the real world.</span></h1>
+  <p>I’m Varshitha — an AI/ML engineer focused on reliable retrieval, LLM evaluation, and production agent systems.</p>
+  <div class="intro-foot"><span>AN INTERACTIVE PORTFOLIO</span><a class="scroll-tag" href="#text-version">Prefer reading? <span>↘</span></a></div>
+</section>
+<div class="hint"><b>DRAG</b> to look around &nbsp;·&nbsp; <b>ARROWS</b> to move<br><b>CLICK</b> a glowing room marker to enter</div>
+<aside class="panel" id="panel" aria-live="polite" aria-label="Room details">
+  <div class="panel-top"><span class="panel-kicker" id="panelKicker">ROOM 01 / ABOUT</span><button class="close" id="closePanel" aria-label="Close room details">×</button></div>
+  <div id="panelContent"></div>
+</aside>
+<div class="toast" id="toast" role="status">ROOM SELECTED</div>
+<div class="fallback" id="fallback"><div><h2>Welcome to my AI workspace.</h2><p>Your browser could not start the 3D view. You can still explore the complete portfolio in the text version below.</p><a class="text-link" href="#text-version">OPEN TEXT VERSION ↗</a></div></div>
+
+<section class="text-version" id="text-version">
+ <div class="text-wrap">
+  <div class="text-head"><h2>Varshitha Chappidi</h2><p>AI/ML Engineer working across LLM applications, retrieval systems, multi-agent workflows, evaluation, and production engineering.</p></div>
+  <div class="text-grid">
+   <article class="text-section">
+    <h3>About</h3>
+    <p>I build practical AI systems that connect model capabilities with dependable software. My work spans retrieval-augmented generation, agent orchestration, NLP, ML evaluation, API integrations, and cloud deployment.</p>
+    <p><strong>Focus areas:</strong> evidence-first RAG, stateful agents, evaluation quality, and production reliability.</p>
+   </article>
+   <article class="text-section">
+    <h3>Technical toolkit</h3>
+    <p>Python, PyTorch, Hugging Face Transformers, scikit-learn, LangChain, LangGraph, RAG, BM25, PostgreSQL/pgvector, cross-encoder reranking, FastAPI, Docker, AWS, MLflow, Claude API, PEFT/QLoRA, Pydantic, Pytest, and GitHub Actions.</p>
+   </article>
+   <article class="text-section wide">
+    <h3>Selected engineering outcomes</h3>
+    <div class="metric-grid">
+     <div class="metric"><strong>74% → 82%</strong><span>RAG Recall@5 · 300 labeled queries</span></div>
+     <div class="metric"><strong>76% → 84%</strong><span>Agent task completion · 150 scenarios</span></div>
+     <div class="metric"><strong>45 → 36 min</strong><span>Evaluation suite runtime</span></div>
+     <div class="metric"><strong>0.79 → 0.85</strong><span>BERT macro F1 · 1,500 utterances</span></div>
+     <div class="metric"><strong>6 → 5 min</strong><span>Median call-review time</span></div>
+     <div class="metric"><strong>150 tests</strong><span>Automated reliability scenarios</span></div>
+    </div>
+   </article>
+   <article class="text-section wide">
+    <h3>Experience</h3>
+    <p><strong>Frontier Agents Engineer (Applied AI) · Scale · USA</strong><br>January 2025 – Present</p>
+    <ul><li>Developed RAG pipelines with Python, LangChain, and vector search; improved Recall@5 from 74% to 82% across 300 labeled queries.</li><li>Built reusable LLM evaluation pipelines for groundedness, instruction adherence, and tool-use correctness, combining automated checks with human-reviewed rubrics.</li><li>Implemented LangGraph workflows with validated tool calls, bounded retries, and human-review checkpoints; improved task completion from 76% to 84% across 150 evaluation scenarios.</li><li>Reduced evaluation runtime from 45 to 36 minutes through bounded concurrency and batched preprocessing; deployed FastAPI, Docker, and AWS services with MLflow tracking.</li></ul>
+    <p><strong>AI Engineer · Observe.AI · India</strong><br>June 2021 – July 2023</p>
+    <ul><li>Built NLP pipelines for intent classification, sentiment analysis, and conversation tagging from speech transcripts.</li><li>Fine-tuned BERT-based intent classifiers using PyTorch and Hugging Face, improving macro F1 from 0.79 to 0.85 on 1,500 held-out utterances.</li><li>Implemented call-quality checks that reduced median review time from 6 to 5 minutes in a controlled 100-call exercise.</li></ul>
+   </article>
+   <article class="text-section wide">
+    <h3>Selected projects</h3>
+    <div class="panel-card"><strong>Grounded Knowledge Assistant with Hybrid Retrieval</strong><small>RAG · BM25 · RRF · FastAPI · Docker</small><p>Local document-QA MVP combining lexical and TF-IDF retrieval, reciprocal-rank fusion, source-linked evidence, and evidence-based abstention. Includes FastAPI endpoints, tests, and a PostgreSQL/pgvector schema.</p><p><a href="https://github.com/VarshithaChappidi/Grounded-Knowledge-Assistant-with-Hybrid-Retrieval" target="_blank" rel="noopener">View source ↗</a></p></div>
+    <div class="panel-card"><strong>Tool-Using Agent Reliability and Evaluation Harness</strong><small>LangGraph · Pydantic · Pytest · MLflow</small><p>A support-workflow demo using synthetic tickets and mock APIs. Exercises bounded retries, structured tool outcomes, ambiguity handling, prompt-injection-like inputs, and human approval before state-changing actions.</p><p><a href="https://github.com/VarshithaChappidi/Tool-Using-Agent-Reliability-and-Evaluation-Harness" target="_blank" rel="noopener">View source ↗</a></p></div>
+    <div class="panel-card"><strong>Financial RAG Evaluation and Grounded Answering Agent</strong><small>SEC 10-K · Hybrid retrieval · Reranking</small><p>Financial document retrieval and evaluation with citation grounding, numeric verification, refusal behavior, and automated tests.</p><p><a href="https://github.com/VarshithaChappidi/financial-rag-eval" target="_blank" rel="noopener">View source ↗</a></p></div>
+    <div class="panel-card"><strong>Conversation Intelligence Classification Benchmark</strong><small>NLP · DistilBERT · BANKING77</small><p>Reproducible intent-classification experiments with session-stratified splits, baseline comparisons, per-intent metrics, and error analysis.</p><p><a href="https://github.com/VarshithaChappidi/conversation-intelligence-classification-benchmark" target="_blank" rel="noopener">View source ↗</a></p></div>
+    <div class="panel-card"><strong>Text-to-SQL Fine-Tuning with QLoRA</strong><small>Qwen2.5-Coder · PEFT · Hugging Face</small><p>Fine-tuned Qwen2.5-Coder-3B-Instruct with 4-bit QLoRA on 5,000 examples. Normalized SQL exact match improved from 57.0% to 77.3% on 300 held-out questions.</p><p><a href="https://github.com/VarshithaChappidi/text2sql-qlora" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://huggingface.co/Varshitha2603/qwen2.5-coder-3b-text2sql-qlora" target="_blank" rel="noopener">Model ↗</a></p></div>
+    <div class="panel-card"><strong>Pika PACE — Autonomous Generative Video Studio</strong><small>Live interactive prototype</small><p>An agent-first creative studio concept with natural-language scene prompts, storyboard and timeline controls, and camera-motion exploration.</p><p><a href="https://agenticai-lime-five.vercel.app/" target="_blank" rel="noopener">Open live demo ↗</a></p></div>
+   </article>
+   <article class="text-section">
+    <h3>Research & education</h3>
+    <p><strong>IEEE ICAAIC 2023</strong><br>Co-authored “Interactive Projection Technology Using Hand Gesture Recognition with Attention Mechanism and ResNet,” on attention- and ResNet-based hand-gesture recognition for touchless presentation navigation.</p>
+    <p><a href="https://doi.org/10.1109/ICAAIC56838.2023.10141150" target="_blank" rel="noopener">Read publication ↗</a></p>
+    <p><strong>M.S., Computer and Information Science</strong><br>University of North Texas · 2023–2025</p>
+    <p><strong>B.S., Computer Science</strong><br>K L University · 2019–2023</p>
+   </article>
+   <article class="text-section">
+    <h3>Contact</h3>
+    <p>Interested in applied AI, GenAI products, retrieval systems, and reliable agents.</p>
+    <p><a href="mailto:varshithachappidi586@gmail.com">Email ↗</a></p>
+    <p><a href="https://www.linkedin.com/in/chappidi-varshitha/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+    <p><a href="https://github.com/VarshithaChappidi" target="_blank" rel="noopener">GitHub ↗</a></p>
+    <p><a href="https://varshithaportfolio-ai-engineer.vercel.app/" target="_blank" rel="noopener">Portfolio ↗</a></p>
+   </article>
+  </div>
+  <div class="footer"><span>© 2026 Varshitha Chappidi</span><span>Interactive 3D scene · Built for the web</span><a href="https://thomwolf.io/" target="_blank" rel="noopener">Exploration inspiration: Thomas Wolf ↗</a></div>
+ </div>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+ "use strict";
+ const canvas=document.getElementById("world"),fallback=document.getElementById("fallback");
+ if(!window.THREE){fallback.classList.add("show");return}
+ const THREE=window.THREE,scene=new THREE.Scene();
+ scene.background=new THREE.Color("#dfe9e6");scene.fog=new THREE.Fog("#dfe9e6",34,78);
+ const camera=new THREE.PerspectiveCamera(42,window.innerWidth/window.innerHeight,.1,120);
+ const renderer=new THREE.WebGLRenderer({canvas:canvas,antialias:true,alpha:false});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.7));renderer.setSize(window.innerWidth,window.innerHeight);
+ renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;renderer.outputEncoding=THREE.sRGBEncoding;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+ const hemi=new THREE.HemisphereLight(0xf5fff8,0x7d8e83,1.5);scene.add(hemi);
+ const sun=new THREE.DirectionalLight(0xfff3d8,2.1);sun.position.set(-11,19,13);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);sun.shadow.camera.left=-22;sun.shadow.camera.right=22;sun.shadow.camera.top=22;sun.shadow.camera.bottom=-22;scene.add(sun);
+ const fill=new THREE.DirectionalLight(0xbddfdb,.65);fill.position.set(13,8,-10);scene.add(fill);
+ const materials={
+  wall:new THREE.MeshStandardMaterial({color:"#eee9d9",roughness:.95}),
+  wall2:new THREE.MeshStandardMaterial({color:"#d5e4d8",roughness:.95}),
+  wood:new THREE.MeshStandardMaterial({color:"#b9825f",roughness:.82}),
+  woodLight:new THREE.MeshStandardMaterial({color:"#d8b792",roughness:.84}),
+  teal:new THREE.MeshStandardMaterial({color:"#447d78",roughness:.78}),
+  deep:new THREE.MeshStandardMaterial({color:"#254547",roughness:.7}),
+  cream:new THREE.MeshStandardMaterial({color:"#f2f0e2",roughness:.88}),
+  metal:new THREE.MeshStandardMaterial({color:"#7a8c8a",metalness:.62,roughness:.38}),
+  glass:new THREE.MeshStandardMaterial({color:"#83bdb9",metalness:.25,roughness:.2,emissive:"#2d7772",emissiveIntensity:.35}),
+  screen:new THREE.MeshStandardMaterial({color:"#172b31",roughness:.3,metalness:.2,emissive:"#102b32",emissiveIntensity:.35}),
+  carpet:new THREE.MeshStandardMaterial({color:"#a9c9b8",roughness:1}),
+  orange:new THREE.MeshStandardMaterial({color:"#d69b6d",roughness:.82}),
+  white:new THREE.MeshStandardMaterial({color:"#faf8ee",roughness:.9})
+ };
+ function box(w,h,d,x,y,z,material,parent){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m}
+ function cyl(rt,rb,h,x,y,z,material,parent){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,18),material);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;(parent||scene).add(m);return m}
+ function sphere(r,x,y,z,material,parent){const m=new THREE.Mesh(new THREE.SphereGeometry(r,18,14),material);m.position.set(x,y,z);m.castShadow=true;(parent||scene).add(m);return m}
+ function group(x,y,z){const g=new THREE.Group();g.position.set(x,y,z);scene.add(g);return g}
+ function plant(x,z,s){const g=group(x,0,z);cyl(.12*s,.18*s,.72*s,0,.36*s,0,materials.wood,g);for(let i=0;i<5;i++){const a=i*Math.PI*2/5;sphere(.43*s,.33*s*Math.cos(a),.9*s+((i%2)*.18*s),.33*s*Math.sin(a),materials.teal,g)}cyl(.42*s,.36*s,.28*s,0,.14*s,0,materials.orange,g)}
+ function bookShelf(x,z){const g=group(x,0,z);box(2.25,3,.42,0,1.5,0,materials.wood,g);box(1.98,2.68,.12,0,1.5,.25,materials.cream,g);for(let y=.65;y<2.8;y+=.68){box(2.05,.08,.48,0,y,0,materials.woodLight,g);for(let i=0;i<6;i++){const h=.34+((i*7+y*10)%4)*.06;box(.17,h,.32,-.8+i*.31,y+.08+h/2,.02,["#537e79","#d69b6d","#c5b989","#8097a0"][i%4]===undefined?materials.teal:new THREE.MeshStandardMaterial({color:["#537e79","#d69b6d","#c5b989","#8097a0"][i%4]}),g)}}}
+ function desk(x,z,w,accent){const g=group(x,0,z);box(w,.16,1.35,0,1.48,0,materials.woodLight,g);[-w*.42,w*.42].forEach(px=>[-.48,.48].forEach(pz=>box(.12,1.45,.12,px,.72,pz,materials.wood,g)));box(w*.55,.1,.12,0,.5,.58,materials.wood,g);for(let i=0;i<2;i++){const mx=(i-.5)*.92;box(.94,.68,.1,mx,2.06,-.32,materials.deep,g);box(.86,.57,.025,mx,2.06,-.26,new THREE.MeshStandardMaterial({color:accent,emissive:accent,emissiveIntensity:.6,roughness:.2}),g);box(.12,.25,.12,mx,1.58,-.32,materials.metal,g);box(.52,.06,.3,mx,1.55,.03,materials.metal,g)}box(1.1,.05,.55,0,1.57,.48,materials.deep,g);box(.55,.04,.26,0,1.58,.5,materials.cream,g);cyl(.4,.4,.12,0,.82,1.2,materials.teal,g);box(.12,.7,.12,0,.43,1.2,materials.metal,g)}
+ function chair(x,z){const g=group(x,0,z);box(.9,.17,.82,0,.85,0,materials.teal,g);box(.9,.9,.16,0,1.35,-.34,materials.deep,g);for(const px of [-.34,.34])for(const pz of [-.27,.27])box(.1,.82,.1,px,.4,pz,materials.wood,g)}
+ function plantAndSeat(x,z){plant(x,z,1);const g=group(x+1.15,0,z+.35);cyl(.46,.5,.6,0,.44,0,materials.orange,g);box(.95,.16,.8,0,.79,0,materials.cream,g);box(.13,.75,.13,-.35,.38,-.25,materials.wood,g);box(.13,.75,.13,.35,.38,-.25,materials.wood,g)}
+ function label(text,x,y,z,color){const c=document.createElement("canvas");c.width=640;c.height=160;const ctx=c.getContext("2d");ctx.fillStyle="rgba(35,69,68,.92)";ctx.beginPath();ctx.roundRect(8,8,624,144,26);ctx.fill();ctx.fillStyle=color||"#f7f5e9";ctx.font="600 43px 'DM Mono',monospace";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(text.toUpperCase(),320,83);const tex=new THREE.CanvasTexture(c);tex.encoding=THREE.sRGBEncoding;const sprite=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));sprite.position.set(x,y,z);sprite.scale.set(3.1,.78,1);scene.add(sprite)}
+ // Ground and architecture: an open-front, cutaway house designed to be explored.
+ const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,180),new THREE.MeshStandardMaterial({color:"#bccfc2",roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.47;ground.receiveShadow=true;scene.add(ground);
+ box(19,.48,13,0,-.2,0,materials.deep);box(18.55,.24,12.55,0,.16,0,materials.woodLight);
+ // Floor zones and pathways
+ box(5.7,.035,5.7,-6.1,.31,-2.55,materials.carpet);box(5.7,.035,5.7,0,.31,-2.55,materials.cream);box(5.7,.035,5.7,6.1,.31,-2.55,new THREE.MeshStandardMaterial({color:"#e8d9c6"}));box(5.7,.035,5.35,-6.1,.31,3.35,new THREE.MeshStandardMaterial({color:"#e4e9d8"}));box(5.7,.035,5.35,6.1,.31,3.35,new THREE.MeshStandardMaterial({color:"#e1e9e5"}));
+ // Rear and side walls with a cutaway front
+ box(18,.35, .42,0,5.05,-6.12,materials.deep);box(18,4.75,.28,0,2.55,-6.12,materials.wall);
+ box(.32,4.9,12,-9,2.45,0,materials.wall2);box(.32,4.9,12,9,2.45,0,materials.wall2);
+ box(.22,3.45,7.25,-3,1.95,-2.45,materials.wall);box(.22,3.45,7.25,3,1.95,-2.45,materials.wall);
+ // Beams and partial overhang
+ box(18,.2,.25,0,5.05,5.75,materials.wood);box(.2,.22,12,-8.8,5.05,0,materials.wood);box(.2,.22,12,8.8,5.05,0,materials.wood);
+ box(18,.22,2.8,0,5.15,-4.8,materials.woodLight);
+ // Windows and frames
+ function windowPanel(x,z,w,h){box(w,h,.08,x,3.2,z,materials.glass);box(w+.15,.12,.15,x,3.2-h/2,z,materials.wood);box(w+.15,.12,.15,x,3.2+h/2,z,materials.wood);box(.12,h+.15,.15,x-w/2,z===-5.93?3.2:3.2,z,materials.wood)}
+ windowPanel(-5.8,-5.92,3.25,1.8);windowPanel(0,-5.92,3.25,1.8);windowPanel(5.8,-5.92,3.25,1.8);
+ // Doorway trims and columns
+ for(const x of [-3,3]){box(.34,3.7,.34,x,1.85,1.25,materials.wood);box(.34,3.7,.34,x,1.85,-5.9,materials.wood)}
+ // Main rooms: About / Work / Projects
+ bookShelf(-7.15,-4.45);plantAndSeat(-7.7,-.1);desk(-5.25,-2.9,2.25,"#86d3bf");chair(-5.2,-1.25);label("01 · ABOUT",-6.0,4.15,-4.8,"#f5f2e7");
+ desk(0,-2.65,2.8,"#8dd8d0");chair(0,-.95);plant(-1.65,-4.7,.8);label("02 · EXPERIENCE",0,4.15,-4.8);
+ // Projects room: display gallery
+ desk(5.6,-2.8,2.55,"#e7b47d");chair(5.4,-1.25);plant(7.65,-4.7,.8);box(2.25,1.25,.12,6.1,2.55,-5.78,materials.deep);box(2.05,1.05,.03,6.1,2.55,-5.68,new THREE.MeshStandardMaterial({color:"#d1a27a",emissive:"#8b5835",emissiveIntensity:.22}));label("03 · PROJECTS",6.0,4.15,-4.8);
+ // Research nook and contact lounge
+ bookShelf(-7.1,2.6);desk(-5.15,3.3,2.2,"#9dd9cc");chair(-5.0,4.85);label("04 · RESEARCH",-6.0,4.15,1.5);
+ plantAndSeat(6.75,2.8);box(2.5,.15,1.1,4.9,1.05,4.35,materials.woodLight);box(.1,.7,.1,4.05,.5,4.1,materials.wood);box(.1,.7,.1,5.75,.5,4.1,materials.wood);label("05 · CONNECT",6.0,4.15,1.5);
+ // Soft ceiling lamps
+ for(const x of [-6,0,6]){cyl(.62,.62,.08,x,4.82,-1.8,materials.orange);cyl(.23,.23,.12,x,4.72,-1.8,materials.white);const l=new THREE.PointLight(0xffd5a9,.5,8);l.position.set(x,4.4,-1.8);scene.add(l)}
+ // Floating decorative dots around the house
+ for(let i=0;i<34;i++){const a=i*2.399,rad=9+(i%5)*1.4;const dot=sphere(.045+(i%3)*.018,Math.cos(a)*rad,1.3+(i%6)*.65,Math.sin(a)*rad,new THREE.MeshBasicMaterial({color:i%3===0?"#e1a574":"#79aca0",transparent:true,opacity:.55}));dot.castShadow=false}
+ const roomData={
+  about:{kicker:"ROOM 01 / ABOUT",title:"A little about me.",lead:"I build practical AI systems that connect model capabilities with dependable software.",body:'<div class="panel-card"><strong>My focus</strong><small>APPLIED AI · SYSTEMS ENGINEERING</small><p>Evidence-first retrieval, stateful agent workflows, model evaluation, and production engineering.</p></div><div class="panel-card"><strong>My approach</strong><small>RELIABILITY OVER DEMOS</small><p>I care about measurable quality, clear failure handling, human review when it matters, and systems that remain useful outside a notebook.</p></div><h3>At a glance</h3><p>AI/ML engineering · NLP · LLM applications · RAG · Agentic AI · Evaluation</p>',links:[["LinkedIn","https://www.linkedin.com/in/chappidi-varshitha/"],["GitHub","https://github.com/VarshithaChappidi"]]},
+  experience:{kicker:"ROOM 02 / EXPERIENCE",title:"Engineering in production.",lead:"Building and evaluating dependable AI workflows across retrieval, agents, and conversational NLP.",body:'<div class="panel-card"><strong>Frontier Agents Engineer (Applied AI) · Scale</strong><small>USA · JAN 2025 – PRESENT</small><p>RAG pipelines, LLM evaluation harnesses, LangGraph workflows, tool validation, bounded retries, human-review checkpoints, and deployment with FastAPI, Docker, AWS, and MLflow.</p></div><div class="panel-card"><strong>AI Engineer · Observe.AI</strong><small>INDIA · JUN 2021 – JUL 2023</small><p>Conversational NLP, BERT intent classification, call-quality audits, annotation quality, and FastAPI/Docker model services.</p></div><h3>Selected results</h3><ul><li>Recall@5: 74% → 82% over 300 labeled queries.</li><li>Agent task completion: 76% → 84% across 150 scenarios.</li><li>BERT macro F1: 0.79 → 0.85 on 1,500 held-out utterances.</li></ul>',links:[["View LinkedIn","https://www.linkedin.com/in/chappidi-varshitha/"],["GitHub","https://github.com/VarshithaChappidi"]]},
+  projects:{kicker:"ROOM 03 / PROJECTS",title:"Things I’ve built.",lead:"A selection of AI systems, benchmarks, and prototypes. Open a project to inspect its code or live demo.",body:'<div class="panel-card"><strong>Grounded Knowledge Assistant</strong><small>HYBRID RETRIEVAL · FASTAPI</small><p>Document-QA MVP with lexical and TF-IDF retrieval, reciprocal-rank fusion, source-linked evidence, and abstention.</p><p><a href="https://github.com/VarshithaChappidi/Grounded-Knowledge-Assistant-with-Hybrid-Retrieval" target="_blank" rel="noopener">GitHub ↗</a></p></div><div class="panel-card"><strong>Tool-Using Agent Reliability Harness</strong><small>LANGGRAPH · EVALUATION</small><p>Stateful support workflow with bounded retries, mock tools, input validation, and human approval gates.</p><p><a href="https://github.com/VarshithaChappidi/Tool-Using-Agent-Reliability-and-Evaluation-Harness" target="_blank" rel="noopener">GitHub ↗</a></p></div><div class="panel-card"><strong>Financial RAG Evaluation</strong><small>SEC FILINGS · GROUNDED ANSWERS</small><p>Financial retrieval and evaluation with reranking, citation grounding, numeric verification, and refusal behavior.</p><p><a href="https://github.com/VarshithaChappidi/financial-rag-eval" target="_blank" rel="noopener">GitHub ↗</a></p></div><div class="panel-card"><strong>Text-to-SQL QLoRA</strong><small>QWEN2.5-CODER · HUGGING FACE</small><p>Fine-tuned a code model with 4-bit QLoRA; normalized SQL exact match rose from 57.0% to 77.3% on 300 held-out questions.</p><p><a href="https://github.com/VarshithaChappidi/text2sql-qlora" target="_blank" rel="noopener">GitHub ↗</a> · <a href="https://huggingface.co/Varshitha2603/qwen2.5-coder-3b-text2sql-qlora" target="_blank" rel="noopener">Model ↗</a></p></div><div class="panel-card"><strong>Pika PACE</strong><small>LIVE CREATIVE AI PROTOTYPE</small><p>An agent-first creative studio concept with scene prompts, storyboard and timeline controls.</p><p><a href="https://agenticai-lime-five.vercel.app/" target="_blank" rel="noopener">Live demo ↗</a></p></div>',links:[["All GitHub projects","https://github.com/VarshithaChappidi?tab=repositories"]]},
+  research:{kicker:"ROOM 04 / RESEARCH",title:"Curiosity, tested.",lead:"Research and experiments that connect machine learning methods with measurable outcomes.",body:'<div class="panel-card"><strong>IEEE ICAAIC 2023 Publication</strong><small>COMPUTER VISION · HAND GESTURE RECOGNITION</small><p>Co-authored “Interactive Projection Technology Using Hand Gesture Recognition with Attention Mechanism and ResNet,” exploring touchless presentation navigation.</p><p><a href="https://doi.org/10.1109/ICAAIC56838.2023.10141150" target="_blank" rel="noopener">Read the publication ↗</a></p></div><div class="panel-card"><strong>Learning and evaluation</strong><small>PYTORCH · HUGGING FACE · PEFT/QLORA</small><p>Experiments in NLP classification, retrieval evaluation, fine-tuning, and reliability testing.</p></div><h3>Education</h3><p><strong>M.S. Computer and Information Science</strong><br>University of North Texas · 2023–2025</p><p><strong>B.S. Computer Science</strong><br>K L University · 2019–2023</p>',links:[["Publication","https://doi.org/10.1109/ICAAIC56838.2023.10141150"]]},
+  contact:{kicker:"ROOM 05 / CONTACT",title:"Let’s build something useful.",lead:"Interested in applied AI, GenAI products, retrieval systems, and dependable agents? I’d be happy to connect.",body:'<div class="panel-card"><strong>Email</strong><small>START A CONVERSATION</small><p>varshithachappidi586@gmail.com</p></div><div class="panel-card"><strong>Find me online</strong><small>PROFESSIONAL LINKS</small><p>LinkedIn · GitHub · AI engineering portfolio</p></div>',links:[["Email me","mailto:varshithachappidi586@gmail.com"],["LinkedIn","https://www.linkedin.com/in/chappidi-varshitha/"],["GitHub","https://github.com/VarshithaChappidi"]]}
+ };
+ const focusPoints={about:new THREE.Vector3(-6,1.2,-1.8),experience:new THREE.Vector3(0,1.2,-1.8),projects:new THREE.Vector3(6,1.2,-1.8),research:new THREE.Vector3(-5.7,1.2,3.1),contact:new THREE.Vector3(5.7,1.2,3.1)};
+ const hotspots=[];
+ Object.keys(focusPoints).forEach((id,i)=>{const p=focusPoints[id],ring=new THREE.Mesh(new THREE.RingGeometry(.72,.91,48),new THREE.MeshBasicMaterial({color:["#d59a69","#69aaa0","#d59a69","#7aa9a0","#d59a69"][i],transparent:true,opacity:.92,side:THREE.DoubleSide}));ring.rotation.x=-Math.PI/2;ring.position.set(p.x,.42,p.z);scene.add(ring);const hit=new THREE.Mesh(new THREE.CylinderGeometry(1.05,1.05,.6,32),new THREE.MeshBasicMaterial({transparent:true,opacity:0,depthWrite:false}));hit.position.set(p.x,.48,p.z);hit.userData.room=id;scene.add(hit);hotspots.push(hit)});
+ let currentTarget=new THREE.Vector3(0,1.4,0),desiredTarget=currentTarget.clone(),desiredPosition=new THREE.Vector3(17,14,19);
+ camera.position.copy(desiredPosition);camera.lookAt(currentTarget);
+ function focusRoom(id){if(!roomData[id])return;const p=focusPoints[id];desiredTarget.set(p.x,1.7,p.z);desiredPosition.set(p.x+7.4,6.4,p.z+8.8);openPanel(id);document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.room===id));document.getElementById("roomTag").textContent=roomData[id].kicker+" · CLICK ANOTHER ROOM TO EXPLORE"}
+ function openPanel(id){const d=roomData[id];document.getElementById("panelKicker").textContent=d.kicker;let links="";d.links.forEach(l=>links+='<a href="'+l[1]+'" target="'+(l[1].indexOf("mailto:")===0?"_self":"_blank")+'" rel="noopener">'+l[0]+' ↗</a>');document.getElementById("panelContent").innerHTML="<h2>"+d.title+"</h2><p class='lead'>"+d.lead+"</p>"+d.body+"<div class='panel-links'>"+links+"</div>";document.getElementById("panel").classList.add("open")}
+ function closePanel(){document.getElementById("panel").classList.remove("open");document.querySelectorAll(".nav button").forEach(b=>b.classList.remove("active"));document.getElementById("roomTag").textContent="DRAG TO EXPLORE · SELECT A ROOM"}
+ document.getElementById("closePanel").addEventListener("click",closePanel);
+ document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>focusRoom(b.dataset.room)));
+ const raycaster=new THREE.Raycaster(),pointer=new THREE.Vector2();let down=null,dragging=false,theta=0,phi=1.02,radius=29;
+ function syncSpherical(){const off=camera.position.clone().sub(currentTarget);const s=new THREE.Spherical().setFromVector3(off);theta=s.theta;phi=s.phi;radius=s.radius}
+ syncSpherical();
+ canvas.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY,theta:theta,phi:phi};dragging=false;canvas.setPointerCapture(e.pointerId)});
+ canvas.addEventListener("pointermove",e=>{if(!down)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.abs(dx)+Math.abs(dy)>5)dragging=true;if(dragging){theta=down.theta-dx*.005;phi=THREE.MathUtils.clamp(down.phi+dy*.004,.42,1.42);const s=new THREE.Spherical(radius,phi,theta),off=new THREE.Vector3().setFromSpherical(s);desiredPosition.copy(currentTarget).add(off)}});
+ canvas.addEventListener("pointerup",e=>{if(!down)return;if(!dragging){pointer.x=(e.clientX/window.innerWidth)*2-1;pointer.y=-(e.clientY/window.innerHeight)*2+1;raycaster.setFromCamera(pointer,camera);const hit=raycaster.intersectObjects(hotspots,false)[0];if(hit&&hit.object.userData.room)focusRoom(hit.object.userData.room)}down=null});
+ canvas.addEventListener("pointercancel",()=>{down=null});
+ canvas.addEventListener("wheel",e=>{radius=THREE.MathUtils.clamp(radius+e.deltaY*.018,17,42);const s=new THREE.Spherical(radius,phi,theta);desiredPosition.copy(currentTarget).add(new THREE.Vector3().setFromSpherical(s))},{passive:true});
+ window.addEventListener("keydown",e=>{if(["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key)){e.preventDefault();if(e.key==="ArrowLeft")theta+=.12;if(e.key==="ArrowRight")theta-=.12;if(e.key==="ArrowUp")phi=THREE.MathUtils.clamp(phi-.06,.42,1.42);if(e.key==="ArrowDown")phi=THREE.MathUtils.clamp(phi+.06,.42,1.42);const s=new THREE.Spherical(radius,phi,theta);desiredPosition.copy(currentTarget).add(new THREE.Vector3().setFromSpherical(s))}});
+ window.addEventListener("resize",()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight)});
+ let time=0;function animate(){requestAnimationFrame(animate);time+=.012;camera.position.lerp(desiredPosition,.055);currentTarget.lerp(desiredTarget,.055);camera.lookAt(currentTarget);hotspots.forEach((h,i)=>{const ring=scene.children.find(o=>o.geometry&&o.geometry.type==="RingGeometry"&&Math.abs(o.position.x-h.position.x)<.01&&Math.abs(o.position.z-h.position.z)<.01);if(ring)ring.material.opacity=.55+.35*(.5+.5*Math.sin(time*2+i))});renderer.render(scene,camera)}animate();
+ setTimeout(()=>{document.getElementById("toast").classList.add("show");setTimeout(()=>document.getElementById("toast").classList.remove("show"),2200)},1300);
+ // Initial room remains open for exploration; a room can be entered from either the menu or a floor marker.
+ document.getElementById("intro").addEventListener("dblclick",()=>focusRoom("about"));
+})();
+</script>
 </body>
 </html>
