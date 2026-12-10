@@ -170,7 +170,7 @@
  const ground=new THREE.Mesh(new THREE.PlaneGeometry(180,180),new THREE.MeshStandardMaterial({color:"#b8a8e9",roughness:1}));ground.rotation.x=-Math.PI/2;ground.position.y=-.47;ground.receiveShadow=true;scene.add(ground);
  box(19,.48,13,0,-.2,0,materials.deep);box(18.55,.24,12.55,0,.16,0,materials.woodLight);
  // Floor zones and pathways
- box(5.7,.035,5.7,-6.1,.31,-2.55,materials.carpet);box(5.7,.035,5.7,0,.31,-2.55,materials.cream);box(5.7,.035,5.7,6.1,.31,-2.55,new THREE.MeshStandardMaterial({color:"#e8d9c6"}));box(5.7,.035,5.35,-6.1,.31,3.35,new THREE.MeshStandardMaterial({color:"#b9e9d3"}));box(5.7,.035,5.35,6.1,.31,3.35,new THREE.MeshStandardMaterial({color:"#ffcdbb"}));
+ box(5.7,.035,5.7,-6.1,.31,-2.55,new THREE.MeshStandardMaterial({color:"#c5b8ff",roughness:1}));box(5.7,.035,5.7,0,.31,-2.55,new THREE.MeshStandardMaterial({color:"#bce6f2",roughness:1}));box(5.7,.035,5.7,6.1,.31,-2.55,new THREE.MeshStandardMaterial({color:"#ffd0b9",roughness:1}));box(5.7,.035,5.35,-6.1,.31,3.35,new THREE.MeshStandardMaterial({color:"#c4edce",roughness:1}));box(5.7,.035,5.35,6.1,.31,3.35,new THREE.MeshStandardMaterial({color:"#ffe5a3",roughness:1}));
  // Rear and side walls with a cutaway front
  box(18,.35, .42,0,5.05,-6.12,materials.deep);box(18,4.75,.28,0,2.55,-6.12,materials.wall);
  box(.32,4.9,12,-9,2.45,0,materials.wall2);box(.32,4.9,12,9,2.45,0,materials.wall2);
